@@ -2,13 +2,13 @@
   "$schema": "../schema/timeline.schema.json",
   "title": "Final Fantasy",
   "subtitle": "The main series, from the Famicom to the PlayStation 5",
-  "description": "In 1987 Square released a role-playing game for Nintendo's Famicom and called it Final Fantasy. Each numbered sequel since has told a new story in a new world, held together by recurring creatures, names and ideas: crystals, chocobos, moogles and someone called Cid.\n\nThis timeline follows the release dates of the numbered main series in Japan and in Europe, plus Final Fantasy VII Remake, grouped by the platform each game was made for and by the company that made it: Square until the merger with Enix on 1 April 2003, Square Enix after. The early games reached Europe many years late, as re-releases on later consoles. Each game is filed under the team that made it.",
+  "description": "In 1987 Square released a role-playing game for Nintendo's Famicom and called it Final Fantasy. Each numbered sequel since has told a new story in a new world, held together by recurring creatures, names and ideas: crystals, chocobos, moogles and someone called Cid.\n\nThis timeline follows the release dates of the numbered main series in Japan and in Europe, plus the Final Fantasy VII remake trilogy, grouped by the platform each game was made for and by the company that made it: Square until the merger with Enix on 1 April 2003, Square Enix after. The early games reached Europe many years late, as re-releases on later consoles. Each game is filed under the team that made it.",
   "tags": ["video games", "role-playing games", "square enix"],
   "accent": "#2d4a7a",
   "locale": "en-GB",
   "x-sources": ["https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games", "Teams, directors and dates from each game's English Wikipedia article", "https://en.wikipedia.org/wiki/Hironobu_Sakaguchi"],
   "categories": [
-    { "id": "core", "label": "Core team", "color": "#a3402d", "description": "The team that built the series: Hironobu Sakaguchi's original staff, led after him by Yoshinori Kitase, and as Business Division 1 the team behind Final Fantasy VII Remake. IX was made in Honolulu under Hiroyuki Ito, with Sakaguchi as producer and writer." },
+    { "id": "core", "label": "Core team", "color": "#a3402d", "description": "The team that built the series: Hironobu Sakaguchi's original staff, led after him by Yoshinori Kitase, and, as Business Division 1 and then Creative Business Unit I, the team behind the Final Fantasy VII remake trilogy. IX was made in Honolulu under Hiroyuki Ito, with Sakaguchi as producer and writer." },
     { "id": "online", "label": "Online team", "color": "#35608a", "description": "The team that started on XI under producer Hiromichi Tanaka and also made the first XIV. Naoki Yoshida took XIV over and relaunched it with Business Division 5; Creative Business Unit III, led by Yoshida with leading staff from XIV, made XVI." },
     { "id": "ivalice", "label": "Ivalice team", "color": "#3f7a4a", "description": "Yasumi Matsuno's team, coming from Vagrant Story, set XII in the world of Ivalice." },
     { "id": "bd2", "label": "Business Division 2", "color": "#6b4fa0", "description": "Hajime Tabata's division, which finished the project begun as Final Fantasy Versus XIII." }
@@ -67,8 +67,8 @@
       "id": "ps5-square-enix",
       "title": "PlayStation 5 · Square Enix",
       "start": "2020-11",
-      "end": "2023",
-      "description": "The series turns to real-time action combat."
+      "end": "2027",
+      "description": "The series turns to real-time action combat, and the Final Fantasy VII remake trilogy continues towards its end, on more platforms than PlayStation alone."
     }
   ],
   "events": [
@@ -345,6 +345,36 @@
       "category": "online",
       "description": "A darker story built around real-time action combat, for PlayStation 5. Directed by Hiroshi Takai, with Naoki Yoshida as producer.",
       "links": [{ "label": "Final Fantasy XVI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XVI" }]
+    },
+    {
+      "id": "ff7-rebirth-release",
+      "title": "Final Fantasy VII Rebirth released worldwide",
+      "date": "2024-02-29",
+      "category": "core",
+      "importance": 2,
+      "tags": ["remake"],
+      "description": "The second game of the Final Fantasy VII remake trilogy, for PlayStation 5. The lead staff of Remake returned, with Naoki Hamaguchi now director and Tetsuya Nomura creative director; Yoshinori Kitase produced it again, for Creative Business Unit I.",
+      "links": [{ "label": "Final Fantasy VII Rebirth on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII_Rebirth" }]
+    },
+    {
+      "id": "ff7-revelation-announced",
+      "title": "Final Fantasy VII Revelation announced",
+      "date": "2026-06",
+      "category": "core",
+      "importance": 1,
+      "tags": ["remake"],
+      "description": "The title of the third and final game of the remake trilogy is revealed at Summer Game Fest, with a spring 2027 launch on all platforms at once.",
+      "links": [{ "label": "Final Fantasy VII Revelation on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII_Revelation" }]
+    },
+    {
+      "id": "ff7-revelation-release",
+      "title": "Final Fantasy VII Revelation due for release",
+      "date": "2027-04-08",
+      "category": "core",
+      "importance": 2,
+      "tags": ["remake"],
+      "description": "The planned release of the trilogy's last game, a direct sequel to Rebirth, for PlayStation 5, Nintendo Switch 2, Xbox Series X/S and Windows. Not yet released: the date is Square Enix's announced schedule.",
+      "links": [{ "label": "Final Fantasy VII Revelation on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII_Revelation" }]
     }
   ]
 }
