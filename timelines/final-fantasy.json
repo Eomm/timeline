@@ -2,20 +2,16 @@
   "$schema": "../schema/timeline.schema.json",
   "title": "Final Fantasy",
   "subtitle": "The main series, from the Famicom to the PlayStation 5",
-  "description": "In 1987 Square released a role-playing game for Nintendo's Famicom and called it Final Fantasy. Each numbered sequel since has told a new story in a new world, held together by recurring creatures, names and ideas: crystals, chocobos, moogles and someone called Cid.\n\nThis timeline follows the release dates of the numbered main series in Japan and in Europe, grouped by the platform each game was made for and by the company that made it: Square until the merger with Enix on 1 April 2003, Square Enix after. The early games reached Europe many years late, as re-releases on later consoles. Each game is filed under its first credited director.",
+  "description": "In 1987 Square released a role-playing game for Nintendo's Famicom and called it Final Fantasy. Each numbered sequel since has told a new story in a new world, held together by recurring creatures, names and ideas: crystals, chocobos, moogles and someone called Cid.\n\nThis timeline follows the release dates of the numbered main series in Japan and in Europe, grouped by the platform each game was made for and by the company that made it: Square until the merger with Enix on 1 April 2003, Square Enix after. The early games reached Europe many years late, as re-releases on later consoles. Each game is filed under the team that made it.",
   "tags": ["video games", "role-playing games", "square enix"],
   "accent": "#2d4a7a",
   "locale": "en-GB",
-  "x-sources": [
-    "https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games",
-    "Directors and dates from each game's English Wikipedia infobox"
-  ],
+  "x-sources": ["https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games", "Teams, directors and dates from each game's English Wikipedia article", "https://en.wikipedia.org/wiki/Hironobu_Sakaguchi"],
   "categories": [
-    { "id": "sakaguchi", "label": "Hironobu Sakaguchi", "color": "#a3402d", "description": "The series' creator, who directed the first five games." },
-    { "id": "kitase", "label": "Yoshinori Kitase", "color": "#35608a", "description": "Director of VI (with Hiroyuki Ito), VII, VIII and X." },
-    { "id": "ito", "label": "Hiroyuki Ito", "color": "#3f7a4a", "description": "Creator of the Active Time Battle system; director of IX and XII (with Hiroshi Minagawa)." },
-    { "id": "toriyama", "label": "Motomu Toriyama", "color": "#6b4fa0", "description": "Director of XIII." },
-    { "id": "others", "label": "Other directors", "color": "#8a6420", "description": "Koichi Ishii (XI), Nobuaki Komoto and Naoki Yoshida (XIV), Hajime Tabata (XV), Hiroshi Takai (XVI)." }
+    { "id": "core", "label": "Core team", "color": "#a3402d", "description": "The team that built the series: Hironobu Sakaguchi's original staff, led after him by Yoshinori Kitase. IX was made in Honolulu under Hiroyuki Ito, with Sakaguchi as producer and writer." },
+    { "id": "online", "label": "Online team", "color": "#35608a", "description": "The team that started on XI under producer Hiromichi Tanaka and also made the first XIV. Naoki Yoshida took XIV over and relaunched it with Business Division 5; Creative Business Unit III, led by Yoshida with leading staff from XIV, made XVI." },
+    { "id": "ivalice", "label": "Ivalice team", "color": "#3f7a4a", "description": "Yasumi Matsuno's team, coming from Vagrant Story, set XII in the world of Ivalice." },
+    { "id": "bd2", "label": "Business Division 2", "color": "#6b4fa0", "description": "Hajime Tabata's division, which finished the project begun as Final Fantasy Versus XIII." }
   ],
   "periods": [
     {
@@ -23,28 +19,28 @@
       "title": "Famicom · Square",
       "start": "1987",
       "end": "1990",
-      "description": "Three games for Nintendo's 8-bit console, released only in Japan at first."
+      "description": "Three games for Nintendo's 8-bit console, released only in Japan at first, all directed by the series' creator Hironobu Sakaguchi."
     },
     {
       "id": "super-famicom-square",
       "title": "Super Famicom · Square",
       "start": "1991",
       "end": "1996",
-      "description": "Three games on the 16-bit console, with richer sprites, music and storytelling."
+      "description": "Three games on the 16-bit console, with richer sprites, music and storytelling. Sakaguchi directs IV and V, then hands VI to Kitase and Ito and becomes producer."
     },
     {
       "id": "playstation-square",
       "title": "PlayStation · Square",
       "start": "1997",
       "end": "2000",
-      "description": "Square leaves Nintendo for Sony's CD-based console, moves to 3D, and the series finally reaches Europe."
+      "description": "Square leaves Nintendo for Sony's CD-based console, moves to 3D, and the series finally reaches Europe. Sakaguchi produces VII, is executive producer of VIII, and writes and produces IX."
     },
     {
       "id": "ps2-square",
       "title": "PlayStation 2 · Square",
       "start": "2001",
       "end": "2003-03",
-      "description": "Voice acting, the first online game in the series, and the 16-bit games arriving in Europe on PlayStation."
+      "description": "Voice acting, the first online game in the series, and the 16-bit games arriving in Europe on PlayStation. After the failure of the film The Spirits Within, Sakaguchi resigns his position in 2001; he officially leaves Square in 2003."
     },
     {
       "id": "ps2-square-enix",
@@ -80,104 +76,116 @@
       "id": "ff1-japan",
       "title": "Final Fantasy released in Japan",
       "date": "1987-12-18",
-      "category": "sakaguchi",
+      "category": "core",
       "importance": 3,
       "description": "Four Warriors of Light restore the power of four crystals. Square's first role-playing game, directed by Hironobu Sakaguchi, was a success and started the series.",
-      "links": [{ "label": "Final Fantasy on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)" }]
+      "links": [{ "label": "Final Fantasy on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff2-japan",
       "title": "Final Fantasy II released in Japan",
       "date": "1988-12-17",
-      "category": "sakaguchi",
+      "category": "core",
       "description": "A rebellion against an empire, told with named characters, and the first appearances of the chocobo and of a character called Cid. Characters grow by using their skills instead of by gaining experience.",
-      "links": [{ "label": "Final Fantasy II on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_II" }]
+      "links": [{ "label": "Final Fantasy II on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_II" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff3-japan",
       "title": "Final Fantasy III released in Japan",
       "date": "1990-04-27",
-      "category": "sakaguchi",
+      "category": "core",
       "description": "The last game on the Famicom introduces the job system, letting the party change classes at will, and the moogles.",
-      "links": [{ "label": "Final Fantasy III on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III" }]
+      "links": [{ "label": "Final Fantasy III on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff4-japan",
       "title": "Final Fantasy IV released in Japan",
       "date": "1991-07-19",
-      "category": "sakaguchi",
+      "category": "core",
       "description": "The first game on the Super Famicom, and the first with the Active Time Battle system: enemies keep acting while the player chooses commands. It follows Cecil, a dark knight who turns against the king he serves.",
-      "links": [{ "label": "Final Fantasy IV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV" }]
+      "links": [{ "label": "Final Fantasy IV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff5-japan",
       "title": "Final Fantasy V released in Japan",
       "date": "1992-12-06",
-      "category": "sakaguchi",
+      "category": "core",
       "description": "The job system returns, deeper: abilities learned in one job can be carried into another. The last game Sakaguchi directed.",
-      "links": [{ "label": "Final Fantasy V on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_V" }]
+      "links": [{ "label": "Final Fantasy V on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_V" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff6-japan",
       "title": "Final Fantasy VI released in Japan",
       "date": "1994-04-02",
-      "category": "kitase",
+      "category": "core",
       "description": "An ensemble cast in a world of steam and magic. Directed by Yoshinori Kitase and Hiroyuki Ito, with Sakaguchi as producer, it was the last main game made for a Nintendo console.",
-      "links": [{ "label": "Final Fantasy VI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VI" }]
+      "links": [{ "label": "Final Fantasy VI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VI" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff7-japan",
       "title": "Final Fantasy VII released in Japan",
       "date": "1997-01-31",
-      "category": "kitase",
+      "category": "core",
       "importance": 3,
       "description": "Square's move to Sony's PlayStation, with 3D characters over pre-rendered backgrounds and full-motion video. Cloud Strife's fight against the Shinra company and Sephiroth became one of the best-selling games of its time and took the series worldwide.",
-      "links": [{ "label": "Final Fantasy VII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII" }]
+      "links": [{ "label": "Final Fantasy VII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff7-europe",
       "title": "Final Fantasy VII released in Europe",
       "date": "1997-11-17",
-      "category": "kitase",
+      "category": "core",
       "importance": 3,
       "description": "The first Final Fantasy released in Europe. Until then, European players had no official version of any game in the series.",
-      "links": [{ "label": "Final Fantasy VII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII" }]
+      "links": [{ "label": "Final Fantasy VII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff8-japan",
       "title": "Final Fantasy VIII released in Japan",
       "date": "1999-02-11",
-      "category": "kitase",
+      "category": "core",
       "description": "Realistically proportioned characters and a love story set among the students of a military academy.",
-      "links": [{ "label": "Final Fantasy VIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII" }]
+      "links": [{ "label": "Final Fantasy VIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff8-europe",
       "title": "Final Fantasy VIII released in Europe",
       "date": "1999-10-27",
-      "category": "kitase",
-      "links": [{ "label": "Final Fantasy VIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII" }]
+      "category": "core",
+      "links": [{ "label": "Final Fantasy VIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff9-japan",
       "title": "Final Fantasy IX released in Japan",
       "date": "2000-07-07",
-      "category": "ito",
+      "category": "core",
       "description": "The last game on the original PlayStation, directed by Hiroyuki Ito, returns to a medieval fantasy world full of references to the earlier games. Hironobu Sakaguchi produced it and wrote its original story.",
-      "links": [{ "label": "Final Fantasy IX on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX" }]
+      "links": [{ "label": "Final Fantasy IX on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff9-europe",
       "title": "Final Fantasy IX released in Europe",
       "date": "2001-02-16",
-      "category": "ito",
-      "links": [{ "label": "Final Fantasy IX on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX" }]
+      "category": "core",
+      "links": [{ "label": "Final Fantasy IX on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff10-japan",
       "title": "Final Fantasy X released in Japan",
       "date": "2001-07-19",
-      "category": "kitase",
+      "category": "core",
       "importance": 3,
       "description": "The first game on the PlayStation 2, and the first with voice acting and fully 3D environments. Tidus and Yuna's pilgrimage across Spira replaced the world map with a continuous journey.",
       "links": [{ "label": "Final Fantasy X on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_X" }]
@@ -186,46 +194,50 @@
       "id": "ff4-europe",
       "title": "Final Fantasy IV released in Europe",
       "date": "2002",
-      "category": "sakaguchi",
+      "category": "core",
       "importance": 1,
       "order": 1,
       "description": "Almost eleven years after Japan, as the PlayStation version in the European Final Fantasy Anthology.",
-      "links": [{ "label": "Final Fantasy IV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV" }]
+      "links": [{ "label": "Final Fantasy IV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff5-europe",
       "title": "Final Fantasy V released in Europe",
       "date": "2002",
-      "category": "sakaguchi",
+      "category": "core",
       "importance": 1,
       "order": 2,
       "description": "Almost ten years after Japan, as a PlayStation re-release in the European Final Fantasy Anthology.",
-      "links": [{ "label": "List of Final Fantasy video games on Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games" }]
+      "links": [{ "label": "List of Final Fantasy video games on Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff6-europe",
       "title": "Final Fantasy VI released in Europe",
       "date": "2002",
-      "category": "kitase",
+      "category": "core",
       "importance": 1,
       "order": 3,
       "description": "Eight years after Japan, as a PlayStation re-release in the European Final Fantasy Anthology.",
-      "links": [{ "label": "List of Final Fantasy video games on Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games" }]
+      "links": [{ "label": "List of Final Fantasy video games on Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Final_Fantasy_video_games" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff11-japan",
       "title": "Final Fantasy XI released in Japan",
       "date": "2002-05-16",
-      "category": "others",
+      "category": "online",
       "importance": 3,
-      "description": "The first online game in the series: a massively multiplayer role-playing game directed by Koichi Ishii. It launched on PlayStation 2.",
-      "links": [{ "label": "Final Fantasy XI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XI" }]
+      "description": "The first online game in the series: a massively multiplayer role-playing game directed by Koichi Ishii from a concept proposed by Sakaguchi, and produced by Hiromichi Tanaka. It launched on PlayStation 2.",
+      "links": [{ "label": "Final Fantasy XI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XI" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff10-europe",
       "title": "Final Fantasy X released in Europe",
       "date": "2002-05-24",
-      "category": "kitase",
+      "category": "core",
       "description": "Published in Europe by Sony Computer Entertainment.",
       "links": [{ "label": "Final Fantasy X on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_X" }]
     },
@@ -233,27 +245,29 @@
       "id": "ff1-europe",
       "title": "Final Fantasy released in Europe",
       "date": "2003-03-14",
-      "category": "sakaguchi",
+      "category": "core",
       "importance": 1,
       "order": 1,
       "description": "More than fifteen years after Japan, as the PlayStation remake in Final Fantasy Origins, a two-disc set with Final Fantasy II.",
-      "links": [{ "label": "Final Fantasy Origins on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Origins" }]
+      "links": [{ "label": "Final Fantasy Origins on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Origins" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff2-europe",
       "title": "Final Fantasy II released in Europe",
       "date": "2003-03-14",
-      "category": "sakaguchi",
+      "category": "core",
       "importance": 1,
       "order": 2,
       "description": "Released together with the first game in Final Fantasy Origins for PlayStation.",
-      "links": [{ "label": "Final Fantasy Origins on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Origins" }]
+      "links": [{ "label": "Final Fantasy Origins on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Origins" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff12-japan",
       "title": "Final Fantasy XII released in Japan",
       "date": "2006-03-16",
-      "category": "ito",
+      "category": "ivalice",
       "description": "A political story set in Ivalice, with battles fought on the field and party members driven by programmable gambits. Yasumi Matsuno conceived it but left during development; Hiroyuki Ito and Hiroshi Minagawa directed it to release.",
       "links": [{ "label": "Final Fantasy XII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XII" }]
     },
@@ -261,23 +275,24 @@
       "id": "ff12-europe",
       "title": "Final Fantasy XII released in Europe",
       "date": "2007-02-23",
-      "category": "ito",
+      "category": "ivalice",
       "links": [{ "label": "Final Fantasy XII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XII" }]
     },
     {
       "id": "ff3-europe",
       "title": "Final Fantasy III released in Europe",
       "date": "2007-05-04",
-      "category": "sakaguchi",
+      "category": "core",
       "importance": 1,
       "description": "Seventeen years after Japan, as a 3D remake for the Nintendo DS. The original Famicom game was never released in Europe.",
-      "links": [{ "label": "Final Fantasy III on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III" }]
+      "links": [{ "label": "Final Fantasy III on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III" }],
+      "tags": ["sakaguchi"]
     },
     {
       "id": "ff13-japan",
       "title": "Final Fantasy XIII released in Japan",
       "date": "2009-12-17",
-      "category": "toriyama",
+      "category": "core",
       "description": "The first game on the PlayStation 3, directed by Motomu Toriyama with Kitase as producer.",
       "links": [{ "label": "Final Fantasy XIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIII" }]
     },
@@ -285,7 +300,7 @@
       "id": "ff13-europe",
       "title": "Final Fantasy XIII released in Europe",
       "date": "2010-03-09",
-      "category": "toriyama",
+      "category": "core",
       "description": "Released on PlayStation 3 and Xbox 360.",
       "links": [{ "label": "Final Fantasy XIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIII" }]
     },
@@ -293,7 +308,7 @@
       "id": "ff14-release",
       "title": "Final Fantasy XIV released worldwide",
       "date": "2010-09-30",
-      "category": "others",
+      "category": "online",
       "description": "The second online game, for Windows, directed by Nobuaki Komoto. Collector's Edition owners could play from 22 September. Badly received, it was taken over by Naoki Yoshida within months and its servers were shut down on 11 November 2012.",
       "links": [{ "label": "Final Fantasy XIV (2010) on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIV_(2010_video_game)" }]
     },
@@ -301,7 +316,7 @@
       "id": "ff14-a-realm-reborn",
       "title": "Final Fantasy XIV: A Realm Reborn released worldwide",
       "date": "2013-08-27",
-      "category": "others",
+      "category": "online",
       "description": "Final Fantasy XIV relaunched, rebuilt under Naoki Yoshida as director and producer, for Windows and PlayStation 3.",
       "links": [{ "label": "Final Fantasy XIV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIV" }]
     },
@@ -309,7 +324,7 @@
       "id": "ff15-release",
       "title": "Final Fantasy XV released worldwide",
       "date": "2016-11-29",
-      "category": "others",
+      "category": "bd2",
       "description": "Noctis's road trip across an open world. The project began in 2006 as Final Fantasy Versus XIII under Tetsuya Nomura; Hajime Tabata replaced him as director when it became a main-series game. Released on PlayStation 4 and Xbox One.",
       "links": [{ "label": "Final Fantasy XV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XV" }]
     },
@@ -317,7 +332,7 @@
       "id": "ff16-release",
       "title": "Final Fantasy XVI released worldwide",
       "date": "2023-06-22",
-      "category": "others",
+      "category": "online",
       "description": "A darker story built around real-time action combat, for PlayStation 5. Directed by Hiroshi Takai, with Naoki Yoshida as producer.",
       "links": [{ "label": "Final Fantasy XVI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XVI" }]
     }
