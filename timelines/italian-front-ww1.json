@@ -1,0 +1,289 @@
+{
+  "$schema": "../schema/timeline.schema.json",
+  "title": "The Italian Front",
+  "subtitle": "Italy's war against Austria-Hungary, 1915–1918",
+  "description": "For three and a half years the Kingdom of Italy and Austria-Hungary fought along a 600 km front, from the Stelvio Pass through the Dolomites and the Asiago plateau down to the Isonzo river and the Adriatic.\n\nMost of the war was fought in the mountains and along the Isonzo, where twelve battles moved the line only a few kilometres, until the breakthrough at Caporetto pushed the Italian army back to the Piave. There it held, and in autumn 1918 it counter-attacked at Vittorio Veneto.",
+  "tags": ["history", "world war i", "italy"],
+  "accent": "#3d6b4f",
+  "locale": "en-GB",
+  "categories": [
+    { "id": "battle", "label": "Battles", "color": "#a3402d", "description": "Offensives and defensive battles." },
+    { "id": "politics", "label": "Politics", "color": "#35608a", "description": "Treaties, declarations of war, armistices." },
+    { "id": "command", "label": "Command", "color": "#8a6a1f", "description": "Changes in the high command." }
+  ],
+  "periods": [
+    {
+      "id": "into-the-war",
+      "title": "Into the war",
+      "start": "1915-04",
+      "end": "1915-12",
+      "description": "After months of neutrality, Italy joins the Entente and opens a new front along the Alps and the Isonzo."
+    },
+    {
+      "id": "mountains-and-isonzo",
+      "title": "The mountains and the Isonzo",
+      "start": "1916",
+      "end": "1916",
+      "description": "Austria-Hungary strikes from Trentino, and Italy takes Gorizia."
+    },
+    {
+      "id": "caporetto",
+      "title": "The year of Caporetto",
+      "start": "1917",
+      "end": "1917",
+      "description": "The last battles of the Isonzo, then the collapse at Caporetto and the retreat to the Piave."
+    },
+    {
+      "id": "piave-and-victory",
+      "title": "The Piave and victory",
+      "start": "1918",
+      "end": "1918-11",
+      "description": "The line holds on the Piave and Monte Grappa; the autumn offensive ends the war."
+    },
+    {
+      "id": "aftermath",
+      "title": "Aftermath",
+      "start": "1918-12",
+      "end": "1919",
+      "description": "The peace treaties redraw the border."
+    }
+  ],
+  "events": [
+    {
+      "id": "treaty-of-london",
+      "title": "Treaty of London",
+      "date": "1915-04-26",
+      "category": "politics",
+      "importance": 2,
+      "description": "In a secret pact with Britain, France and Russia, Italy agrees to enter the war within a month in exchange for Trentino, South Tyrol, Trieste, Istria and parts of Dalmatia.",
+      "place": { "name": "London", "lat": 51.507, "lng": -0.128 },
+      "links": [{ "label": "Treaty of London (1915) on Wikipedia", "url": "https://en.wikipedia.org/wiki/Treaty_of_London_(1915)" }]
+    },
+    {
+      "id": "declaration-of-war",
+      "title": "Italy declares war on Austria-Hungary",
+      "date": "1915-05-23",
+      "category": "politics",
+      "importance": 3,
+      "description": "Italy leaves the Triple Alliance and declares war on Austria-Hungary. It will not declare war on Germany until August 1916."
+    },
+    {
+      "id": "hostilities-begin",
+      "title": "First shots on the front",
+      "date": "1915-05-24",
+      "category": "battle",
+      "importance": 2,
+      "description": "Italian troops cross the border at dawn. The date is remembered in the song \"La leggenda del Piave\": \"Il Piave mormorava calmo e placido al passaggio dei primi fanti il ventiquattro maggio\".",
+      "order": 1
+    },
+    {
+      "id": "isonzo-1",
+      "title": "First Battle of the Isonzo",
+      "start": "1915-06-23",
+      "end": "1915-07-07",
+      "category": "battle",
+      "description": "General Luigi Cadorna launches the first of eleven Italian offensives along the Isonzo river, aiming at Gorizia and the Carso plateau. The gains are small.",
+      "place": { "name": "Isonzo river", "lat": 45.94, "lng": 13.6 },
+      "links": [{ "label": "Battles of the Isonzo on Wikipedia", "url": "https://en.wikipedia.org/wiki/Battles_of_the_Isonzo" }]
+    },
+    {
+      "id": "isonzo-2",
+      "title": "Second Battle of the Isonzo",
+      "start": "1915-07-18",
+      "end": "1915-08-03",
+      "category": "battle",
+      "importance": 1,
+      "description": "A second offensive against the Austro-Hungarian positions on the Carso; both armies run short of artillery ammunition.",
+      "place": { "name": "Carso plateau", "lat": 45.85, "lng": 13.6 }
+    },
+    {
+      "id": "isonzo-3",
+      "title": "Third Battle of the Isonzo",
+      "start": "1915-10-18",
+      "end": "1915-11-03",
+      "category": "battle",
+      "importance": 1,
+      "description": "A larger Italian attack, with more artillery, against the bridgehead of Gorizia and the Carso. It fails to break through.",
+      "place": { "name": "Gorizia", "lat": 45.94, "lng": 13.62 }
+    },
+    {
+      "id": "isonzo-4",
+      "title": "Fourth Battle of the Isonzo",
+      "start": "1915-11-10",
+      "end": "1915-12-02",
+      "category": "battle",
+      "importance": 1,
+      "description": "The last offensive of 1915, fought in rain and snow, ends as winter closes in.",
+      "place": { "name": "Gorizia", "lat": 45.94, "lng": 13.62 }
+    },
+    {
+      "id": "isonzo-5",
+      "title": "Fifth Battle of the Isonzo",
+      "start": "1916-03",
+      "end": "1916-03",
+      "category": "battle",
+      "importance": 1,
+      "description": "A short offensive, launched at the request of the Allies to draw Austro-Hungarian troops away while the French defend Verdun."
+    },
+    {
+      "id": "strafexpedition",
+      "title": "Battle of Asiago (Strafexpedition)",
+      "start": "1916-05-15",
+      "end": "1916-06",
+      "category": "battle",
+      "importance": 3,
+      "description": "Austria-Hungary attacks from Trentino across the Asiago plateau, aiming to reach the Venetian plain and cut off the Italian armies on the Isonzo. It is stopped on the last mountains before the plain.",
+      "place": { "name": "Asiago plateau", "lat": 45.875, "lng": 11.51 },
+      "links": [{ "label": "Battle of Asiago on Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago" }]
+    },
+    {
+      "id": "isonzo-6",
+      "title": "Sixth Battle of the Isonzo: Gorizia",
+      "start": "1916-08-06",
+      "end": "1916-08-17",
+      "category": "battle",
+      "importance": 3,
+      "description": "The most successful Italian offensive on the Isonzo: the army crosses the river and takes Gorizia.",
+      "place": { "name": "Gorizia", "lat": 45.94, "lng": 13.62 },
+      "links": [{ "label": "Sixth Battle of the Isonzo on Wikipedia", "url": "https://en.wikipedia.org/wiki/Sixth_Battle_of_the_Isonzo" }]
+    },
+    {
+      "id": "war-on-germany",
+      "title": "Italy declares war on Germany",
+      "date": "1916-08-28",
+      "category": "politics",
+      "importance": 2,
+      "description": "Fifteen months after entering the war, Italy also declares war on the German Empire."
+    },
+    {
+      "id": "isonzo-7-9",
+      "title": "Seventh, Eighth and Ninth Battles of the Isonzo",
+      "start": "1916-09",
+      "end": "1916-11",
+      "category": "battle",
+      "importance": 1,
+      "description": "Three short offensives in the autumn on the Carso, east of Gorizia, at a heavy cost for small gains.",
+      "place": { "name": "Carso plateau", "lat": 45.85, "lng": 13.6 }
+    },
+    {
+      "id": "isonzo-10",
+      "title": "Tenth Battle of the Isonzo",
+      "start": "1917-05",
+      "end": "1917-06",
+      "category": "battle",
+      "importance": 1,
+      "description": "A spring offensive north of Gorizia and on the Carso, which reaches the slopes of Mount Hermada.",
+      "place": { "name": "Carso plateau", "lat": 45.85, "lng": 13.6 }
+    },
+    {
+      "id": "ortigara",
+      "title": "Battle of Mount Ortigara",
+      "start": "1917-06-10",
+      "end": "1917-06-29",
+      "category": "battle",
+      "importance": 2,
+      "description": "Alpini troops take the summit of Mount Ortigara, north of Asiago, and lose it again days later. The battle becomes a symbol of the sacrifice of the mountain troops.",
+      "place": { "name": "Mount Ortigara", "lat": 45.97, "lng": 11.53 }
+    },
+    {
+      "id": "isonzo-11",
+      "title": "Eleventh Battle of the Isonzo: Bainsizza",
+      "start": "1917-08",
+      "end": "1917-09",
+      "category": "battle",
+      "importance": 2,
+      "description": "The largest Italian offensive of the war takes most of the Bainsizza plateau. Austria-Hungary, close to breaking, asks Germany for help.",
+      "place": { "name": "Bainsizza plateau", "lat": 46.05, "lng": 13.65 }
+    },
+    {
+      "id": "caporetto",
+      "title": "Battle of Caporetto",
+      "start": "1917-10-24",
+      "end": "1917-11-19",
+      "category": "battle",
+      "importance": 3,
+      "description": "German and Austro-Hungarian forces break through at Caporetto with gas, infiltration tactics and surprise. The Italian Second Army collapses, and the whole front falls back more than 100 km to the Piave river. Some 300,000 Italian soldiers are taken prisoner.\n\nIn Italian, \"Caporetto\" still means a crushing defeat.",
+      "place": { "name": "Caporetto (Kobarid)", "lat": 46.247, "lng": 13.579 },
+      "links": [{ "label": "Battle of Caporetto on Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Caporetto" }]
+    },
+    {
+      "id": "diaz-takes-command",
+      "title": "Armando Diaz replaces Cadorna",
+      "date": "1917-11",
+      "category": "command",
+      "importance": 2,
+      "description": "After Caporetto, General Luigi Cadorna is removed. General Armando Diaz takes command of the army and reorganises it along the Piave and Monte Grappa."
+    },
+    {
+      "id": "first-piave-grappa",
+      "title": "The stand on the Piave and Monte Grappa",
+      "start": "1917-11",
+      "end": "1917-12",
+      "category": "battle",
+      "importance": 2,
+      "description": "The retreating army stops on the Piave and on the Monte Grappa massif and holds the new line against the attacks that follow Caporetto.",
+      "place": { "name": "Monte Grappa", "lat": 45.87, "lng": 11.8 }
+    },
+    {
+      "id": "battle-of-the-piave",
+      "title": "Battle of the Piave (Battle of the Solstice)",
+      "start": "1918-06-15",
+      "end": "1918-06-23",
+      "category": "battle",
+      "importance": 3,
+      "description": "Austria-Hungary's last great offensive crosses the Piave but is driven back across the river. It is a turning point: the Austro-Hungarian army never attacks again.",
+      "place": { "name": "Piave river, Montello", "lat": 45.82, "lng": 12.1 },
+      "links": [{ "label": "Second Battle of the Piave River on Wikipedia", "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River" }]
+    },
+    {
+      "id": "vittorio-veneto",
+      "title": "Battle of Vittorio Veneto",
+      "start": "1918-10-24",
+      "end": "1918-11-03",
+      "category": "battle",
+      "importance": 3,
+      "description": "One year to the day after Caporetto, the Italian army and its allies attack across the Piave and on Monte Grappa. The Austro-Hungarian army, already falling apart, collapses; Italian troops enter Trento and land at Trieste on 3 November.",
+      "place": { "name": "Vittorio Veneto", "lat": 45.99, "lng": 12.3 },
+      "links": [{ "label": "Battle of Vittorio Veneto on Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto" }]
+    },
+    {
+      "id": "armistice-villa-giusti",
+      "title": "Armistice of Villa Giusti",
+      "date": "1918-11-03",
+      "category": "politics",
+      "importance": 3,
+      "description": "Signed at Villa Giusti near Padua, the armistice ends the war between Italy and Austria-Hungary. It comes into force at 15:00 the next day, 4 November, today a national holiday in Italy.",
+      "place": { "name": "Villa Giusti, Padua", "lat": 45.39, "lng": 11.9 },
+      "order": 1,
+      "links": [{ "label": "Armistice of Villa Giusti on Wikipedia", "url": "https://en.wikipedia.org/wiki/Armistice_of_Villa_Giusti" }]
+    },
+    {
+      "id": "victory-bulletin",
+      "title": "The Victory Bulletin",
+      "date": "1918-11-04",
+      "category": "command",
+      "importance": 2,
+      "description": "As the armistice takes effect, General Diaz announces the end of the war in the \"Bollettino della Vittoria\", which closes with the words \"Il nemico è stato sconfitto\" (\"the enemy has been defeated\")."
+    },
+    {
+      "id": "treaty-of-saint-germain",
+      "title": "Treaty of Saint-Germain",
+      "date": "1919-09-10",
+      "category": "politics",
+      "importance": 2,
+      "description": "The peace treaty with the new Republic of Austria gives Italy Trentino, South Tyrol up to the Brenner Pass, Trieste and Istria.",
+      "place": { "name": "Saint-Germain-en-Laye", "lat": 48.898, "lng": 2.093 },
+      "links": [{ "label": "Treaty of Saint-Germain-en-Laye on Wikipedia", "url": "https://en.wikipedia.org/wiki/Treaty_of_Saint-Germain-en-Laye_(1919)" }]
+    }
+  ],
+  "yearly": [
+    {
+      "id": "national-unity-day",
+      "title": "National Unity and Armed Forces Day",
+      "date": "--11-04",
+      "category": "politics",
+      "description": "Italy remembers the end of the war on 4 November, the day the armistice of Villa Giusti came into force.",
+      "since": "1919"
+    }
+  ]
+}

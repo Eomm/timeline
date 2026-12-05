@@ -1,0 +1,190 @@
+{
+  "$schema": "../schema/timeline.schema.json",
+  "title": "Street Fighter",
+  "subtitle": "Capcom's fighting game series, from the arcades to today",
+  "description": "In 1987 Capcom released a one-on-one fighting game in the arcades. Its sequel, four years later, defined the fighting game genre: eight world warriors, special moves typed in with the joystick, and two players side by side at the cabinet.\n\nThis timeline follows the numbered games and the key spin-offs and adaptations, along with the birthdays Capcom gives its characters.",
+  "tags": ["video games", "fighting games", "capcom"],
+  "accent": "#b02e26",
+  "locale": "en-US",
+  "categories": [
+    { "id": "main", "label": "Main series", "color": "#b02e26", "description": "The numbered games." },
+    { "id": "version", "label": "Updates", "color": "#d08a1e", "description": "Revised editions of a main game." },
+    { "id": "spin-off", "label": "Spin-offs", "color": "#3b6fb6", "description": "Side games set in the same world." },
+    { "id": "media", "label": "Film & TV", "color": "#6b4fa0", "description": "Adaptations outside video games." },
+    { "id": "character", "label": "Characters", "color": "#2f8a6a", "description": "The fighters." }
+  ],
+  "periods": [
+    {
+      "id": "arcade-origins",
+      "title": "Arcade origins",
+      "start": "1987",
+      "end": "1990",
+      "description": "Ryu and Ken make their debut in a game best known today for what came next."
+    },
+    {
+      "id": "world-warriors",
+      "title": "The World Warriors",
+      "start": "1991",
+      "end": "1994",
+      "description": "Street Fighter II becomes a worldwide phenomenon, revised again and again."
+    },
+    {
+      "id": "alpha-and-third-strike",
+      "title": "Alpha and III",
+      "start": "1995",
+      "end": "1999",
+      "description": "A prequel series and a new generation of fighters."
+    },
+    {
+      "id": "the-long-pause",
+      "title": "The long pause",
+      "start": "2000",
+      "end": "2007",
+      "description": "No new numbered game for almost a decade."
+    },
+    {
+      "id": "revival",
+      "title": "The revival",
+      "start": "2008",
+      "end": "2015",
+      "description": "Street Fighter IV brings the series, and the genre, back."
+    },
+    {
+      "id": "online-era",
+      "title": "The online era",
+      "start": "2016",
+      "end": "2026",
+      "description": "Games built around online play and seasonal updates."
+    }
+  ],
+  "events": [
+    {
+      "id": "street-fighter",
+      "title": "Street Fighter",
+      "date": "1987-08",
+      "category": "main",
+      "importance": 2,
+      "description": "The first game, in the arcades: the player controls Ryu (a second player takes Ken) in a journey around the world that ends with the Thai fighter Sagat.",
+      "links": [{ "label": "Street Fighter (video game) on Wikipedia", "url": "https://en.wikipedia.org/wiki/Street_Fighter_(video_game)" }]
+    },
+    {
+      "id": "street-fighter-ii",
+      "title": "Street Fighter II: The World Warrior",
+      "date": "1991-02",
+      "category": "main",
+      "importance": 3,
+      "description": "Eight selectable fighters, each with their own moves and story, and combos discovered almost by accident. One of the best-selling arcade games ever, it started the fighting game boom of the 1990s.",
+      "links": [{ "label": "Street Fighter II on Wikipedia", "url": "https://en.wikipedia.org/wiki/Street_Fighter_II" }]
+    },
+    {
+      "id": "champion-edition",
+      "title": "Street Fighter II′: Champion Edition",
+      "date": "1992",
+      "category": "version",
+      "importance": 1,
+      "description": "The four boss characters become playable, and two players can pick the same fighter."
+    },
+    {
+      "id": "super-street-fighter-ii",
+      "title": "Super Street Fighter II: The New Challengers",
+      "date": "1993",
+      "category": "version",
+      "importance": 1,
+      "description": "Four new fighters, including Cammy and Fei Long."
+    },
+    {
+      "id": "super-turbo",
+      "title": "Super Street Fighter II Turbo",
+      "date": "1994",
+      "category": "version",
+      "importance": 2,
+      "description": "Adds super combos and the hidden character Akuma. Still played at tournaments decades later."
+    },
+    {
+      "id": "animated-movie",
+      "title": "Street Fighter II: The Animated Movie",
+      "date": "1994-08",
+      "category": "media",
+      "importance": 1,
+      "description": "An animated feature film made in Japan by Group TAC."
+    },
+    {
+      "id": "live-action-movie",
+      "title": "Street Fighter (live-action film)",
+      "date": "1994-12",
+      "category": "media",
+      "importance": 1,
+      "description": "A Hollywood film with Jean-Claude Van Damme as Guile and Raúl Juliá as M. Bison."
+    },
+    {
+      "id": "street-fighter-alpha",
+      "title": "Street Fighter Alpha: Warriors' Dreams",
+      "date": "1995-06",
+      "category": "main",
+      "importance": 2,
+      "description": "A prequel set between the first two games, with a brighter, anime-inspired art style. Known as Street Fighter Zero in Japan."
+    },
+    {
+      "id": "street-fighter-ex",
+      "title": "Street Fighter EX",
+      "date": "1996",
+      "category": "spin-off",
+      "importance": 1,
+      "description": "The first game of the series in 3D polygons, developed by Arika."
+    },
+    {
+      "id": "street-fighter-iii",
+      "title": "Street Fighter III: New Generation",
+      "date": "1997-02",
+      "category": "main",
+      "importance": 2,
+      "description": "A new cast led by Alex, with only Ryu and Ken returning, and the parry: block an attack at the last moment to counter it."
+    },
+    {
+      "id": "third-strike",
+      "title": "Street Fighter III: 3rd Strike",
+      "date": "1999-05",
+      "category": "version",
+      "importance": 2,
+      "description": "The last revision of III, with Chun-Li back in the cast. Its parry system is famous for a 2004 tournament match known as \"Evo Moment 37\"."
+    },
+    {
+      "id": "street-fighter-iv",
+      "title": "Street Fighter IV",
+      "date": "2008-07",
+      "category": "main",
+      "importance": 3,
+      "description": "After almost a decade, a new numbered game: 3D graphics, gameplay on a 2D plane, and the original World Warriors back. It came out in Japanese arcades first, then on consoles in 2009, and revived the whole genre.",
+      "links": [{ "label": "Street Fighter IV on Wikipedia", "url": "https://en.wikipedia.org/wiki/Street_Fighter_IV" }]
+    },
+    {
+      "id": "street-fighter-v",
+      "title": "Street Fighter V",
+      "date": "2016-02-16",
+      "category": "main",
+      "importance": 2,
+      "description": "Designed for online play and esports, with new characters added season after season."
+    },
+    {
+      "id": "street-fighter-6",
+      "title": "Street Fighter 6",
+      "date": "2023-06-02",
+      "category": "main",
+      "importance": 3,
+      "description": "The Drive system, an optional simplified control scheme, and a single-player World Tour mode in which you create your own fighter.",
+      "links": [{ "label": "Street Fighter 6 on Wikipedia", "url": "https://en.wikipedia.org/wiki/Street_Fighter_6" }]
+    }
+  ],
+  "yearly": [
+    { "id": "ryu-birthday", "title": "Ryu's birthday", "date": "--07-21", "category": "character", "since": "1987", "description": "The wandering martial artist and face of the series." },
+    { "id": "ken-birthday", "title": "Ken's birthday", "date": "--02-14", "category": "character", "since": "1987", "description": "Ryu's friend and rival, trained by the same master." },
+    { "id": "sagat-birthday", "title": "Sagat's birthday", "date": "--07-02", "category": "character", "since": "1987", "description": "The Muay Thai champion and final boss of the first game." },
+    { "id": "chun-li-birthday", "title": "Chun-Li's birthday", "date": "--03-01", "category": "character", "since": "1991", "description": "An Interpol officer, and the first playable woman in a fighting game." },
+    { "id": "guile-birthday", "title": "Guile's birthday", "date": "--12-23", "category": "character", "since": "1991", "description": "A US Air Force major." },
+    { "id": "blanka-birthday", "title": "Blanka's birthday", "date": "--02-12", "category": "character", "since": "1991", "description": "A wild fighter raised in the Brazilian jungle." },
+    { "id": "zangief-birthday", "title": "Zangief's birthday", "date": "--06-01", "category": "character", "since": "1991", "description": "A Russian wrestler." },
+    { "id": "dhalsim-birthday", "title": "Dhalsim's birthday", "date": "--11-22", "category": "character", "since": "1991", "description": "A yoga master from India." },
+    { "id": "e-honda-birthday", "title": "E. Honda's birthday", "date": "--11-03", "category": "character", "since": "1991", "description": "A sumo wrestler from Japan." },
+    { "id": "cammy-birthday", "title": "Cammy's birthday", "date": "--01-06", "category": "character", "since": "1993", "description": "A British special forces agent, introduced in Super Street Fighter II." }
+  ]
+}
