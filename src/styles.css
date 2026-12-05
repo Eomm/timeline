@@ -5,6 +5,15 @@
 :root {
   color-scheme: light dark;
 
+  /* the theme toggle pins a scheme through <meta name="color-scheme"> (see ThemeToggle.tsx) */
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
   --ground: light-dark(#eceef1, #141923);
   --ground-deep: light-dark(#dfe3e9, #0f131b);
   --ink: light-dark(#1b2233, #e3e6ed);
@@ -12,6 +21,8 @@
   --rule: light-dark(#c3c9d4, #2b3345);
   --house: light-dark(#2d4a7a, #9bb8ea);
   --gilt: #f7e9b4;
+  /* the shelf the volumes stand on: ink by day, a dark plank by night (never a bright bar) */
+  --shelf-board: light-dark(#1b2233, #2b3345);
   --accent: var(--house);
   /* a tint of the timeline's colour for selected things, readable under ink */
   --accent-wash: color-mix(in oklab, var(--accent) 16%, var(--ground));
@@ -290,9 +301,27 @@ ul {
 
 .home-body {
   display: grid;
+  gap: var(--space-4);
+}
+
+/* the catalogue stands on the board beside the volumes, like the shelf's label card */
+.shelf-unit {
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: end;
+  align-items: start;
   gap: var(--space-8);
+  border-bottom: 10px solid var(--shelf-board);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 
 .wordmark {
@@ -331,10 +360,7 @@ ul {
 }
 
 .shelf {
-  /* the board the volumes stand on */
-  min-width: 16rem;
-  max-width: 52vw;
-  border-bottom: 10px solid var(--ink);
+  min-width: 0;
 }
 
 .shelf-row {
@@ -358,14 +384,12 @@ ul {
   text-decoration: none;
   /* headband and tailband: the cloth wraps over the boards */
   border-block: 7px solid color-mix(in oklab, var(--cloth) 70%, black);
-  box-shadow: 0 6px 14px -6px rgb(10 14 24 / 0.45);
-  transition: translate 420ms var(--ease-out), box-shadow 420ms var(--ease-out);
+  transition: translate 420ms var(--ease-out);
 
   &:hover,
   &:focus-visible {
     /* pulled half out of the shelf */
     translate: 0 -18px;
-    box-shadow: 0 22px 26px -14px rgb(10 14 24 / 0.5);
   }
 
   &:focus-visible {
@@ -373,8 +397,23 @@ ul {
   }
 }
 
+.shelf-spine-volume {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+  justify-self: center;
+  padding-right: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .shelf-spine-title {
   grid-row: 1;
+  align-self: start;
+  margin-top: 1.9rem;
   grid-column: 1;
   justify-self: center;
   writing-mode: vertical-rl;
@@ -437,7 +476,8 @@ ul {
 
 .catalogue {
   max-width: 46rem;
-  padding-bottom: var(--space-2);
+  /* heads level with the spine heads */
+  padding-top: var(--space-5);
 }
 
 .catalogue-title {
@@ -451,9 +491,18 @@ ul {
   border-top: 1px solid var(--rule);
 }
 
+.catalogue-number {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 .catalogue-item {
   display: grid;
-  grid-template-columns: 9rem 1fr;
+  grid-template-columns: 4rem 8rem 1fr;
   gap: var(--space-5);
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--rule);
@@ -521,7 +570,7 @@ ul {
   height: 100dvh;
   display: grid;
   grid-template-columns: 1fr 26px;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   column-gap: 4px;
   padding: var(--space-3) var(--space-2) var(--space-4) var(--space-2);
   background: var(--cloth);
@@ -536,7 +585,7 @@ ul {
   gap: var(--space-1);
   padding: var(--space-2) 0 var(--space-3);
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -548,8 +597,18 @@ ul {
   }
 }
 
+.rail-volume {
+  grid-column: 1 / -1;
+  padding-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .rail-title {
-  grid-row: 2;
+  grid-row: 3;
   grid-column: 1;
   justify-self: center;
   writing-mode: vertical-rl;
@@ -565,7 +624,7 @@ ul {
 
 .rail-scale {
   position: relative;
-  grid-row: 2;
+  grid-row: 3;
   grid-column: 2;
   cursor: pointer;
 }
@@ -713,7 +772,7 @@ ul {
     padding: 0 var(--space-4);
     border-radius: 999px;
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: var(--step-1);
     font-weight: 700;
     text-decoration: none;
     color: var(--ink-soft);
@@ -767,7 +826,7 @@ ul {
   gap: var(--space-2);
   margin: var(--space-7) 0 var(--space-5);
   padding-top: var(--space-4);
-  border-top: 3px solid var(--ink);
+  border-top: 4px solid var(--accent);
   scroll-margin-top: 9rem;
 }
 
@@ -1057,7 +1116,7 @@ ul {
   top: 0.45rem;
   padding-left: 5px;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1122,7 +1181,7 @@ ul {
   padding: 0 var(--space-2);
   background: var(--ground);
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: var(--ink-soft);
   z-index: 1;
@@ -1189,7 +1248,7 @@ ul {
 }
 
 .axis-item[data-importance='1'] .axis-label {
-  font-size: 0.84375rem;
+  font-size: var(--step--1);
   color: var(--ink-soft);
 }
 
@@ -1232,18 +1291,36 @@ ul {
   }
 
   .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
     margin-bottom: var(--space-5);
   }
 
-  .home-body {
+  .masthead-line {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .masthead .theme-toggle {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .shelf-unit {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
+    border-bottom: 0;
+  }
+
+  .catalogue {
+    padding-top: 0;
   }
 
   .shelf {
-    max-width: none;
     border-bottom: 0;
-    border-left: 8px solid var(--ink);
+    border-left: 8px solid var(--shelf-board);
     padding-left: 4px;
   }
 
@@ -1251,7 +1328,7 @@ ul {
     flex-direction: column;
     align-items: stretch;
     min-height: 0;
-    padding-top: 0;
+    padding: 0;
     gap: 4px;
   }
 
@@ -1302,8 +1379,30 @@ ul {
   }
 
   .catalogue-item {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
+    grid-template-columns: auto 1fr;
+    gap: var(--space-1) var(--space-3);
+
+    > div {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .shelf-spine-volume {
+    display: none;
+  }
+
+  .shelf-spine-title {
+    margin-top: 0;
+  }
+
+  .timeline-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .rail-volume {
+    display: none;
   }
 
   .timeline-page {

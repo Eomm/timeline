@@ -18,7 +18,7 @@ const pointerPath = (pointer: string) =>
 
 const patternMessages: Record<string, string> = {
   id: 'must use lowercase letters, digits and dashes (e.g. "battle-of-caporetto")',
-  color: 'must be a hex colour such as "#2f6f8f"',
+  color: 'must be a hex colour such as "#2d4a7a"',
   timePoint: 'must be a date: "YYYY", "YYYY-MM" or "YYYY-MM-DD" (negative years are BCE)',
   monthDay: 'must be a day of the year: "--MM-DD"',
   link: 'must be an http(s) URL',

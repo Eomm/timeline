@@ -16,7 +16,10 @@ export const router = createBrowserRouter(
           path: ':slug',
           id: 'timeline',
           element: <TimelineLayout />,
-          loader: ({ params }) => loadTimeline(params.slug!),
+          loader: async ({ params }) => {
+            const [timeline, index] = await Promise.all([loadTimeline(params.slug!), loadIndex()])
+            return { timeline, volume: index.find((t) => t.slug === params.slug)?.volume }
+          },
           // the filters and the selected event live in the URL: switching views keeps the same data
           shouldRevalidate: ({ currentParams, nextParams }) => currentParams.slug !== nextParams.slug,
           children: [

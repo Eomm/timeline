@@ -86,7 +86,7 @@
       "title": "Color",
       "type": "string",
       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-      "description": "A hex colour (e.g. \"#2f6f8f\")."
+      "description": "A hex colour (e.g. \"#2d4a7a\")."
     },
     "timePoint": {
       "title": "TimePoint",

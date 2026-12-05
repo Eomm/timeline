@@ -5,6 +5,8 @@ import type { Image, Timeline } from './timeline.gen.ts'
 
 export interface TimelineSummary {
   slug: string
+  /** Position on the shelf (1, 2, …): the shelf is in chronological order of start. */
+  volume: number
   title: string
   subtitle?: string
   tags: string[]
@@ -21,7 +23,7 @@ export interface TimelineSummary {
   marks: { from: number; to: number; importance: number }[]
 }
 
-export function summarize(slug: string, timeline: Timeline): TimelineSummary {
+export function summarize(slug: string, timeline: Timeline): Omit<TimelineSummary, 'volume'> {
   const { start, end } = timelineSpan(timeline)
   return {
     slug,

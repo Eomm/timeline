@@ -4,6 +4,7 @@ import { Link, Outlet, useLoaderData, useLocation, useParams, useSearchParams } 
 import FilterBar from '../components/FilterBar.tsx'
 import Paragraphs from '../components/Paragraphs.tsx'
 import RailSpine from '../components/RailSpine.tsx'
+import ThemeToggle from '../components/ThemeToggle.tsx'
 import { spineInk } from '../lib/color.ts'
 import type { RailHandlers, TimelineContext } from '../lib/timeline-context.ts'
 import { fromValue } from '../model/time.ts'
@@ -12,7 +13,7 @@ import { matches, readFilters, timelineView, writeFilters, yearSpan, type Filter
 
 /** Header, spine and filters shared by the story and the axis view of one timeline. */
 export default function TimelineLayout() {
-  const timeline = useLoaderData() as Timeline
+  const { timeline, volume } = useLoaderData() as { timeline: Timeline; volume?: number }
   const { slug = '' } = useParams()
   const { pathname } = useLocation()
   const [params, setParams] = useSearchParams()
@@ -56,10 +57,13 @@ export default function TimelineLayout() {
 
   return (
     <div className="timeline-page" style={accent}>
-      <RailSpine slug={slug} view={view} shown={shown} window={window} railRef={railRef} />
+      <RailSpine slug={slug} volume={volume} view={view} shown={shown} window={window} railRef={railRef} />
       <div className="timeline-main">
         <header className="timeline-header">
-          <h1 className="timeline-title">{timeline.title}</h1>
+          <div className="timeline-heading">
+            <h1 className="timeline-title">{timeline.title}</h1>
+            <ThemeToggle />
+          </div>
           {timeline.subtitle && <p className="timeline-subtitle">{timeline.subtitle}</p>}
           <dl className="timeline-facts">
             <div>
@@ -78,7 +82,7 @@ export default function TimelineLayout() {
             )}
             {view.yearly.length > 0 && (
               <div>
-                <dt>Every year</dt>
+                <dt>Yearly dates</dt>
                 <dd>{view.yearly.length}</dd>
               </div>
             )}

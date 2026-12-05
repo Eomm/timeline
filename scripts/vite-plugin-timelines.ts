@@ -1,5 +1,5 @@
 // Vite plugin that turns timelines/<slug>.json into the site's data and pages:
-//   data/index.json          list of TimelineSummary, by title
+//   data/index.json          list of TimelineSummary, numbered in chronological order
 //   data/<slug>.json         the validated timeline as plain JSON (without `$schema`), events sorted by date
 //   <slug>/index.html        the app's index.html with the timeline's title, description and Open Graph tags,
 //   <slug>/axis/index.html   so every timeline is a real page (HTTP 200 on GitHub Pages, proper link previews)
@@ -9,6 +9,7 @@
 import { resolve, sep } from 'node:path'
 import type { Plugin, Rollup, ViteDevServer } from 'vite'
 import { summarize } from '../src/model/summary.ts'
+import { toValue } from '../src/model/time.ts'
 import { sortEvents } from '../src/model/timeline.ts'
 import type { Timeline } from '../src/model/timeline.gen.ts'
 import { countIssues, formatReport, loadTimelines, type TimelineResult } from './load-timelines.ts'
@@ -21,7 +22,11 @@ const validTimelines = (results: TimelineResult[]): Valid[] =>
 /** Every JSON file published under `data/`, keyed by its path relative to `data/`. */
 export function dataFiles(results: TimelineResult[]): Map<string, string> {
   const valid = validTimelines(results)
-  const index = valid.map(({ slug, timeline }) => summarize(slug, timeline)).sort((a, b) => a.title.localeCompare(b.title))
+  // the shelf runs in chronological order of start, and each timeline is numbered by its place on it
+  const index = valid
+    .map(({ slug, timeline }) => summarize(slug, timeline))
+    .sort((a, b) => toValue(a.start) - toValue(b.start) || a.title.localeCompare(b.title))
+    .map((summary, i) => ({ ...summary, volume: i + 1 }))
   const files = new Map([['index.json', JSON.stringify(index)]])
   for (const { slug, timeline } of valid) {
     // `$schema` is a path for editors, meaningless once published.

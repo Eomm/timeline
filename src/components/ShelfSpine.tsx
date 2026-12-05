@@ -22,7 +22,10 @@ export default function ShelfSpine({ summary }: { summary: TimelineSummary }) {
   } as CSSProperties
   const domain: [number, number] = [toValue(summary.start, 'start'), toValue(summary.end, 'end')]
   return (
-    <Link to={`/${summary.slug}`} viewTransition className="shelf-spine" style={style} aria-label={`${summary.title}, ${span}`}>
+    <Link to={`/${summary.slug}`} viewTransition className="shelf-spine" style={style} aria-label={`No. ${summary.volume}, ${summary.title}, ${span}`}>
+      <span className="shelf-spine-volume" aria-hidden="true">
+        No. {summary.volume}
+      </span>
       <span className="shelf-spine-title">{summary.title}</span>
       <span className="shelf-spine-years">
         <span>{startYear}</span>

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T11:37:48.243618+00:00",
+  "title": "Design System: Timeline",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Board Grey",
+        "canonical": "#eceef1",
+        "tonalRamp": [
+          "#1f2329",
+          "#353a43",
+          "#4d535e",
+          "#69707c",
+          "#8a909b",
+          "#aeb3bc",
+          "#d2d6dc",
+          "#eceef1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#1b2233",
+        "tonalRamp": [
+          "#0e1320",
+          "#1b2233",
+          "#2c3549",
+          "#424c63",
+          "#5e6880",
+          "#828ba1",
+          "#aab1c2",
+          "#d4d8e1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4a5368"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c3c9d4"
+      },
+      "house-cloth": {
+        "role": "primary",
+        "displayName": "House Bookcloth Blue",
+        "canonical": "#2d4a7a",
+        "tonalRamp": [
+          "#0f1a2d",
+          "#1a2c4c",
+          "#2d4a7a",
+          "#3f6299",
+          "#5d7fb5",
+          "#86a2cc",
+          "#b3c6e2",
+          "#dde6f2"
+        ]
+      },
+      "gilt": {
+        "role": "tertiary",
+        "displayName": "Gilt Stamping",
+        "canonical": "#f7e9b4"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Spine Display",
+        "purpose": "Timeline titles and the wordmark."
+      },
+      "headline": {
+        "displayName": "Opener",
+        "purpose": "Period openers, Every year, major events."
+      },
+      "title": {
+        "displayName": "Entry Title",
+        "purpose": "Event titles in the reading column."
+      },
+      "body": {
+        "displayName": "Reading",
+        "purpose": "Descriptions at a 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, toggles, chips, lane and band labels."
+      },
+      "date": {
+        "displayName": "Catalogue Date",
+        "purpose": "Margin dates, facts, axis ticks (tabular)."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Volume numerals, rail back link, lane titles, axis ticks."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The site name in the index masthead."
+      },
+      "spine-shelf": {
+        "displayName": "Spine (shelf)",
+        "purpose": "Vertical titles on standing spines."
+      },
+      "spine-rail": {
+        "displayName": "Spine (rail)",
+        "purpose": "Vertical title on the page spine."
+      },
+      "spine-flat": {
+        "displayName": "Spine (flat)",
+        "purpose": "Titles of spines lying flat on phones."
+      },
+      "spine-band": {
+        "displayName": "Spine (band)",
+        "purpose": "Title in the phone's top band."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "File names in help text only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Spine pull (420ms translate), rail bracket (280ms), view transition (520ms)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "flat-spines",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Shelf Spine",
+      "kind": "custom",
+      "refersTo": "rail-spine",
+      "description": "A timeline on the shelf: bookcloth, vertical title, gilt years; pulls out on hover.",
+      "html": "<a class=\"ds-spine\" href=\"#\"><span class=\"ds-spine-no\">No. 1</span><span class=\"ds-spine-title\">The Italian Front</span><span class=\"ds-spine-years\">1915<br>1919</span></a>",
+      "css": ".ds-spine{display:grid;grid-template-rows:auto 1fr auto;width:96px;height:320px;padding:16px 0;background:#3d6b4f;color:#f7e9b4;border-block:7px solid #2a4a37;text-decoration:none;transition:translate 420ms cubic-bezier(.16,1,.3,1)}.ds-spine:hover,.ds-spine:focus-visible{translate:0 -18px}.ds-spine:focus-visible{outline:2px solid #2d4a7a;outline-offset:4px}.ds-spine-title{justify-self:center;writing-mode:vertical-rl;font:800 2.2rem/1 'Big Shoulders Variable','Arial Narrow',sans-serif}.ds-spine-years{text-align:center;font:700 1.05rem/1.1 'Big Shoulders Variable','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums}.ds-spine-no{justify-self:center;font:700 .9375rem 'Big Shoulders Variable','Arial Narrow',sans-serif;margin-bottom:.75rem}"
+    },
+    {
+      "name": "View Switch",
+      "kind": "nav",
+      "refersTo": "view-switch-active",
+      "description": "Story / To scale; the current view is solid ink.",
+      "html": "<nav class=\"ds-switch\"><a aria-current=\"page\" href=\"#\">Story</a><a href=\"#\">To scale</a></nav>",
+      "css": ".ds-switch{display:flex;gap:4px}.ds-switch a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 1rem;border-radius:999px;font:700 1.15rem 'Big Shoulders Variable','Arial Narrow',sans-serif;color:#4a5368;text-decoration:none}.ds-switch a:hover{color:#1b2233}.ds-switch a[aria-current=page]{background:#1b2233;color:#eceef1}.ds-switch a:focus-visible{outline:2px solid #2d4a7a;outline-offset:3px}"
+    },
+    {
+      "name": "Category Toggle",
+      "kind": "chip",
+      "refersTo": "category-toggle",
+      "description": "Filter chip: swatch, label, count; struck through when hidden.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-sw\"></span>Battles <span class=\"ds-n\">16</span></button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-sw\"></span>Politics <span class=\"ds-n\">5</span></button>",
+      "css": ".ds-chip{--c:#a3402d;display:inline-flex;align-items:center;gap:.5rem;min-height:2.25rem;padding:0 .75rem;border:1px solid #c3c9d4;border-radius:999px;background:none;font:600 1rem 'Big Shoulders Variable','Arial Narrow',sans-serif;color:#1b2233;cursor:pointer}.ds-chip+.ds-chip{--c:#35608a;margin-left:.5rem}.ds-chip[aria-pressed=true]{border-color:color-mix(in oklab,var(--c) 60%,#1b2233);background:color-mix(in oklab,var(--c) 14%,#eceef1)}.ds-chip[aria-pressed=false]{color:#4a5368;text-decoration:line-through}.ds-sw{width:.7em;height:.7em;background:var(--c)}.ds-chip[aria-pressed=false] .ds-sw{background:none;outline:1.5px solid var(--c);outline-offset:-1.5px}.ds-n{color:#4a5368;font-weight:500}.ds-chip:focus-visible{outline:2px solid #2d4a7a;outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "quiet-button",
+      "description": "Secondary actions: Copy link, external links, Clear filters.",
+      "html": "<button class=\"ds-quiet\">Copy link</button>",
+      "css": ".ds-quiet{display:inline-flex;align-items:center;gap:.5rem;min-height:2.25rem;padding:0 .75rem;border:0;border-radius:999px;background:none;font:600 1rem 'Big Shoulders Variable','Arial Narrow',sans-serif;color:#4a5368;cursor:pointer;transition:color 160ms,background-color 160ms}.ds-quiet:hover{color:#1b2233;background:color-mix(in oklab,#1b2233 7%,transparent)}.ds-quiet:focus-visible{outline:2px solid #2d4a7a;outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Pill search field with leading icon.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Search events\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .75rem;border:1px solid #c3c9d4;border-radius:999px;background:#eceef1;color:#4a5368;max-width:17rem}.ds-search:focus-within{border-color:#2d4a7a;outline:2px solid color-mix(in oklab,#2d4a7a 30%,transparent)}.ds-search input{flex:1;min-width:0;border:0;background:none;font:.875rem 'Literata Variable',Georgia,serif;color:#1b2233;outline:none}"
+    },
+    {
+      "name": "Track Entry",
+      "kind": "custom",
+      "description": "One event: date margin and reading column.",
+      "html": "<article class=\"ds-entry\"><p class=\"ds-date\">24 October \u2013 19 November 1917</p><div><h3>Battle of Caporetto</h3><p>German and Austro-Hungarian forces break through at Caporetto.</p></div></article>",
+      "css": ".ds-entry{display:grid;grid-template-columns:10rem minmax(0,68ch);gap:1.5rem;padding:1.5rem 0;border-top:1px solid #c3c9d4;color:#1b2233}.ds-date{margin:0;font:700 1.25rem/1.25 'Big Shoulders Variable','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums}.ds-entry h3{margin:0 0 .5rem;font:650 1.25rem/1.3 'Literata Variable',Georgia,serif}.ds-entry p{margin:0;font:1.0625rem/1.62 'Literata Variable',Georgia,serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Collector's Shelf",
+    "overview": "Every timeline is a volume in a numbered series. The index is the shelf, in chronological order, each volume numbered; a spine is a solid field of bookcloth in the timeline's own colour, its title running up it, its years stamped at the foot in gilt, and its events ticked along it at their true position in time. Opening a volume carries that spine to the left edge of the page, where it stays as the mini-map you read along. Inside is the booklet: a calm reading column set like the track listing of a box set.",
+    "keyCharacteristics": [
+      "Solid cloth fields, no gradients, no glass, no cards.",
+      "Everything to scale: spine ticks, the rail's bracket and the axis view are real time, never decoration.",
+      "Two voices: a condensed display face for anything you scan and a reading serif for anything you read.",
+      "Each timeline brings its own colour; the house blue is only the site's own chrome."
+    ],
+    "rules": [
+      {
+        "name": "The One Cloth Rule",
+        "body": "On a timeline page, the timeline's accent is the only saturated field. Category colours appear only as small swatches and chart marks, always next to their label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Lettering Rule",
+        "body": "Spine lettering is gilt or ink, whichever contrasts more with the cloth. An accent must be dark enough to give gilt at least 4.5:1. If it isn't, darken the accent; never lower the bar.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Precision Rule",
+        "body": "A date is shown at the precision the author wrote, formatted by Intl in the timeline's locale. Never pad a partial date into a fake full one.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "Solid fields only. If something needs to read as lifted, move it; don't shade it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every timeline its own accent, dark enough for gilt lettering (at least 4.5:1).",
+      "Do keep the spine, its bracket and the axis strictly to scale.",
+      "Do use Big Shoulders for dates and controls, and Literata for anything longer than a line.",
+      "Do put focus rings, selection, caret and scrollbars in the house palette.",
+      "Do keep motion to the spine: the shelf-to-page view transition and the pull on hover or focus, both disabled under prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't wrap events in cards, add a coloured bar down one side of a box, or nest containers.",
+      "Don't add eyebrow or kicker labels, all-caps tracked labels, or middle-dot meta strings.",
+      "Don't add scroll-triggered entrance animations to entries or sections.",
+      "Don't show category or period colour without its text label.",
+      "Don't open event details in a modal: the story is inline, and the axis shows it below the chart."
+    ]
+  }
+}

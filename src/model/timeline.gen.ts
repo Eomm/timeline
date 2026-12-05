@@ -10,7 +10,7 @@ export type Id = string
  */
 export type Text = string
 /**
- * A hex colour (e.g. "#2f6f8f").
+ * A hex colour (e.g. "#2d4a7a").
  */
 export type Color = string
 /**
