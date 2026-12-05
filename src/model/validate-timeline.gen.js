@@ -3,7 +3,7 @@
 "use strict";
 export const validate = validate20;
 export default validate20;
-const schema31 = {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://eomm.github.io/timeline/schema/timeline.schema.json","title":"Timeline","description":"One timeline: a set of dated events, optionally grouped by category and period. The file name (timelines/<slug>.json) is the URL slug.","type":"object","required":["title","events"],"additionalProperties":false,"patternProperties":{"^x-":{}},"properties":{"$schema":{"type":"string","description":"Path or URL of this schema, for editor autocompletion (e.g. \"../schema/timeline.schema.json\")."},"title":{"type":"string","minLength":1,"description":"Name of the timeline, shown in the index and as the page title."},"subtitle":{"type":"string","minLength":1,"description":"One short line under the title."},"description":{"$ref":"#/$defs/text","description":"Introduction shown at the top of the timeline. A blank line starts a new paragraph."},"cover":{"$ref":"#/$defs/image","description":"Optional image shown in the index and in link previews."},"tags":{"type":"array","description":"Keywords used to filter the index (e.g. \"video games\", \"history\").","items":{"type":"string","minLength":1},"uniqueItems":true},"accent":{"$ref":"#/$defs/color","description":"The timeline's own colour, used for its line, markers and highlights."},"locale":{"type":"string","pattern":"^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$","description":"BCP 47 language tag of the content, used to format dates (default \"en\")."},"categories":{"type":"array","description":"Kinds of events. They become filters in the story view and lanes in the axis view.","items":{"$ref":"#/$defs/category"}},"periods":{"type":"array","description":"Named spans of time (eras, phases, seasons): section headers in the story view, bands in the axis view.","items":{"$ref":"#/$defs/period"}},"events":{"type":"array","description":"The dated moments of the timeline, in any order (they are sorted by date).","minItems":1,"items":{"$ref":"#/$defs/event"}},"yearly":{"type":"array","description":"Events that come back every year on the same day, with no year (birthdays, holidays).","items":{"$ref":"#/$defs/yearly"}}},"$defs":{"id":{"title":"Id","type":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","description":"Identifier: lowercase letters, digits and dashes (e.g. \"battle-of-caporetto\")."},"text":{"title":"Text","type":"string","minLength":1,"description":"Plain text. A blank line starts a new paragraph."},"color":{"title":"Color","type":"string","pattern":"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$","description":"A hex colour (e.g. \"#2d4a7a\")."},"timePoint":{"title":"TimePoint","type":"string","pattern":"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$","description":"A date with the precision you know: \"1915\", \"1915-05\" or \"1915-05-24\". Negative years are BCE (\"-490-09-12\" is 12 September 490 BCE); there is no year 0."},"monthDay":{"title":"MonthDay","type":"string","pattern":"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$","description":"A day of the year without the year: \"--MM-DD\" (e.g. \"--07-21\")."},"image":{"title":"Image","type":"object","required":["src","alt"],"additionalProperties":false,"properties":{"src":{"type":"string","minLength":1,"description":"An https URL, or a path relative to the site's public/ folder (e.g. \"images/sf2.webp\")."},"alt":{"type":"string","description":"What the image shows, for people who can't see it. Use \"\" for a purely decorative image."},"credit":{"type":"string","minLength":1,"description":"Author or source of the image."}}},"link":{"title":"Link","type":"object","required":["label","url"],"additionalProperties":false,"properties":{"label":{"type":"string","minLength":1,"description":"Text of the link."},"url":{"type":"string","pattern":"^https?://","description":"An http(s) URL."}}},"place":{"title":"Place","type":"object","required":["name"],"additionalProperties":false,"properties":{"name":{"type":"string","minLength":1,"description":"Name of the place."},"lat":{"type":"number","minimum":-90,"maximum":90,"description":"Latitude."},"lng":{"type":"number","minimum":-180,"maximum":180,"description":"Longitude."}}},"category":{"title":"Category","type":"object","required":["id","label"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `category`."},"label":{"type":"string","minLength":1,"description":"Name shown in filters and lanes."},"color":{"$ref":"#/$defs/color","description":"Colour of the category's markers."},"description":{"$ref":"#/$defs/text","description":"What belongs to this category."}}},"period":{"title":"Period","type":"object","required":["id","title","start","end"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `period`."},"title":{"type":"string","minLength":1,"description":"Name of the period."},"start":{"$ref":"#/$defs/timePoint","description":"When the period starts."},"end":{"$ref":"#/$defs/timePoint","description":"When the period ends (included)."},"color":{"$ref":"#/$defs/color","description":"Colour of the period's band."},"description":{"$ref":"#/$defs/text","description":"Shown under the period's header."}}},"event":{"title":"Event","type":"object","required":["id","title"],"additionalProperties":false,"patternProperties":{"^x-":{}},"oneOf":[{"required":["date"],"not":{"anyOf":[{"required":["start"]},{"required":["end"]}]}},{"required":["start","end"],"not":{"required":["date"]}}],"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline; used in links (`?event=<id>`)."},"title":{"type":"string","minLength":1,"description":"What happened, in a few words."},"date":{"$ref":"#/$defs/timePoint","description":"When it happened (a single moment). Use start + end for a span."},"start":{"$ref":"#/$defs/timePoint","description":"When the span starts (with `end`)."},"end":{"$ref":"#/$defs/timePoint","description":"When the span ends, included (with `start`)."},"dateLabel":{"type":"string","minLength":1,"description":"Text shown instead of the formatted date, e.g. for a fictional calendar (\"22 BBY\") or an approximate date (\"Spring 1916\")."},"category":{"$ref":"#/$defs/id","description":"Id of one of the timeline's categories."},"period":{"$ref":"#/$defs/id","description":"Id of one of the timeline's periods; by default the event belongs to the period that contains its date."},"tags":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true,"description":"Free keywords, matched by the search."},"importance":{"type":"integer","enum":[1,2,3],"description":"1 = minor, 2 = normal (default), 3 = major: major events stand out."},"description":{"$ref":"#/$defs/text","description":"The story of the event."},"image":{"$ref":"#/$defs/image","description":"An image of the event."},"links":{"type":"array","items":{"$ref":"#/$defs/link"},"description":"Where to read more."},"place":{"$ref":"#/$defs/place","description":"Where it happened."},"order":{"type":"integer","description":"Tie-breaker between events that start at the same time (lower first)."}}},"yearly":{"title":"YearlyEvent","type":"object","required":["id","title","date"],"additionalProperties":false,"patternProperties":{"^x-":{}},"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline (events included)."},"title":{"type":"string","minLength":1,"description":"What comes back every year (e.g. \"Ryu's birthday\")."},"date":{"$ref":"#/$defs/monthDay","description":"The day of the year."},"category":{"$ref":"#/$defs/id","description":"Id of one of the timeline's categories."},"description":{"$ref":"#/$defs/text","description":"More about it."},"image":{"$ref":"#/$defs/image","description":"An image."},"since":{"$ref":"#/$defs/timePoint","description":"Optional first occurrence or debut (e.g. the year a character first appeared)."}}}}};
+const schema31 = {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://eomm.github.io/timeline/schema/timeline.schema.json","title":"Timeline","description":"One timeline: a set of dated events, optionally grouped by category and period. The file name (timelines/<slug>.json) is the URL slug.","type":"object","required":["title","events"],"additionalProperties":false,"patternProperties":{"^x-":{}},"properties":{"$schema":{"type":"string","description":"Path or URL of this schema, for editor autocompletion (e.g. \"../schema/timeline.schema.json\")."},"title":{"type":"string","minLength":1,"description":"Name of the timeline, shown in the index and as the page title."},"subtitle":{"type":"string","minLength":1,"description":"One short line under the title."},"description":{"$ref":"#/$defs/text","description":"Introduction shown at the top of the timeline. A blank line starts a new paragraph."},"cover":{"$ref":"#/$defs/image","description":"Optional image shown in the index and in link previews."},"tags":{"type":"array","description":"Keywords used to filter the index (e.g. \"video games\", \"history\").","items":{"type":"string","minLength":1},"uniqueItems":true},"accent":{"$ref":"#/$defs/color","description":"The timeline's own colour, used for its line, markers and highlights."},"locale":{"type":"string","pattern":"^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$","description":"BCP 47 language tag of the content, used to format dates (default \"en\")."},"categories":{"type":"array","description":"Groups of events, not shown in the timeline. Their subcategories are the filters in the story view and the lanes in the axis view.","items":{"$ref":"#/$defs/category"}},"periods":{"type":"array","description":"Named spans of time (eras, phases, seasons): section headers in the story view, bands in the axis view.","items":{"$ref":"#/$defs/period"}},"events":{"type":"array","description":"The dated moments of the timeline, in any order (they are sorted by date).","minItems":1,"items":{"$ref":"#/$defs/event"}},"yearly":{"type":"array","description":"Events that come back every year on the same day, with no year (birthdays, holidays).","items":{"$ref":"#/$defs/yearly"}}},"$defs":{"id":{"title":"Id","type":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","description":"Identifier: lowercase letters, digits and dashes (e.g. \"battle-of-caporetto\")."},"text":{"title":"Text","type":"string","minLength":1,"description":"Plain text. A blank line starts a new paragraph."},"color":{"title":"Color","type":"string","pattern":"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$","description":"A hex colour (e.g. \"#2d4a7a\")."},"timePoint":{"title":"TimePoint","type":"string","pattern":"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$","description":"A date with the precision you know: \"1915\", \"1915-05\" or \"1915-05-24\". Negative years are BCE (\"-490-09-12\" is 12 September 490 BCE); there is no year 0."},"monthDay":{"title":"MonthDay","type":"string","pattern":"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$","description":"A day of the year without the year: \"--MM-DD\" (e.g. \"--07-21\")."},"image":{"title":"Image","type":"object","required":["src","alt"],"additionalProperties":false,"properties":{"src":{"type":"string","minLength":1,"description":"An https URL, or a path relative to the site's public/ folder (e.g. \"images/sf2.webp\")."},"alt":{"type":"string","description":"What the image shows, for people who can't see it. Use \"\" for a purely decorative image."},"credit":{"type":"string","minLength":1,"description":"Author or source of the image."}}},"link":{"title":"Link","type":"object","required":["label","url"],"additionalProperties":false,"properties":{"label":{"type":"string","minLength":1,"description":"Text of the link."},"url":{"type":"string","pattern":"^https?://","description":"An http(s) URL."}}},"place":{"title":"Place","type":"object","required":["name"],"additionalProperties":false,"properties":{"name":{"type":"string","minLength":1,"description":"Name of the place."},"lat":{"type":"number","minimum":-90,"maximum":90,"description":"Latitude."},"lng":{"type":"number","minimum":-180,"maximum":180,"description":"Longitude."}}},"category":{"title":"Category","type":"object","required":["id","label"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `categories` and a yearly event's `category`."},"label":{"type":"string","minLength":1,"description":"Name of the category, matched by the search."},"color":{"$ref":"#/$defs/color","description":"Colour of the yearly events in this category, and of its subcategories that don't set one."},"description":{"$ref":"#/$defs/text","description":"What belongs to this category."},"subcategories":{"type":"array","description":"The visible parts of the category: each one is a filter in the story view and a lane in the axis view.","items":{"$ref":"#/$defs/subcategory"}}}},"subcategory":{"title":"Subcategory","type":"object","required":["id","label"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Unique among all subcategories; referenced by an event's `subcategory`."},"label":{"type":"string","minLength":1,"description":"Name shown in filters and lanes."},"color":{"$ref":"#/$defs/color","description":"Colour of the subcategory's markers (default: the category's)."},"description":{"$ref":"#/$defs/text","description":"What belongs to this subcategory."},"hidden":{"type":"boolean","description":"Hide its events until the reader turns it on (default false)."}}},"period":{"title":"Period","type":"object","required":["id","title","start","end"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `period`."},"title":{"type":"string","minLength":1,"description":"Name of the period."},"start":{"$ref":"#/$defs/timePoint","description":"When the period starts."},"end":{"$ref":"#/$defs/timePoint","description":"When the period ends (included)."},"color":{"$ref":"#/$defs/color","description":"Colour of the period's band."},"description":{"$ref":"#/$defs/text","description":"Shown under the period's header."}}},"event":{"title":"Event","type":"object","required":["id","title"],"additionalProperties":false,"patternProperties":{"^x-":{}},"oneOf":[{"required":["date"],"not":{"anyOf":[{"required":["start"]},{"required":["end"]}]}},{"required":["start","end"],"not":{"required":["date"]}}],"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline; used in links (`?event=<id>`)."},"title":{"type":"string","minLength":1,"description":"What happened, in a few words."},"date":{"$ref":"#/$defs/timePoint","description":"When it happened (a single moment). Use start + end for a span."},"start":{"$ref":"#/$defs/timePoint","description":"When the span starts (with `end`)."},"end":{"$ref":"#/$defs/timePoint","description":"When the span ends, included (with `start`)."},"dateLabel":{"type":"string","minLength":1,"description":"Text shown instead of the formatted date, e.g. for a fictional calendar (\"22 BBY\") or an approximate date (\"Spring 1916\")."},"subcategory":{"$ref":"#/$defs/id","description":"Id of one of the timeline's subcategories: where the event is shown. The event also belongs to its category."},"categories":{"type":"array","items":{"$ref":"#/$defs/id"},"uniqueItems":true,"description":"Ids of other categories the event belongs to (the subcategory's one is implied)."},"period":{"$ref":"#/$defs/id","description":"Id of one of the timeline's periods; by default the event belongs to the period that contains its date."},"tags":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true,"description":"Free keywords, matched by the search."},"importance":{"type":"integer","enum":[1,2,3],"description":"1 = minor, 2 = normal (default), 3 = major: major events stand out."},"description":{"$ref":"#/$defs/text","description":"The story of the event."},"image":{"$ref":"#/$defs/image","description":"An image of the event."},"links":{"type":"array","items":{"$ref":"#/$defs/link"},"description":"Where to read more."},"place":{"$ref":"#/$defs/place","description":"Where it happened."},"order":{"type":"integer","description":"Tie-breaker between events that start at the same time (lower first)."}}},"yearly":{"title":"YearlyEvent","type":"object","required":["id","title","date"],"additionalProperties":false,"patternProperties":{"^x-":{}},"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline (events included)."},"title":{"type":"string","minLength":1,"description":"What comes back every year (e.g. \"Ryu's birthday\")."},"date":{"$ref":"#/$defs/monthDay","description":"The day of the year."},"category":{"$ref":"#/$defs/id","description":"Id of one of the timeline's categories."},"description":{"$ref":"#/$defs/text","description":"More about it."},"image":{"$ref":"#/$defs/image","description":"An image."},"since":{"$ref":"#/$defs/timePoint","description":"Optional first occurrence or debut (e.g. the year a character first appeared)."}}}}};
 const schema32 = {"title":"Text","type":"string","minLength":1,"description":"Plain text. A blank line starts a new paragraph."};
 const schema33 = {"title":"Image","type":"object","required":["src","alt"],"additionalProperties":false,"properties":{"src":{"type":"string","minLength":1,"description":"An https URL, or a path relative to the site's public/ folder (e.g. \"images/sf2.webp\")."},"alt":{"type":"string","description":"What the image shows, for people who can't see it. Use \"\" for a purely decorative image."},"credit":{"type":"string","minLength":1,"description":"Author or source of the image."}}};
 const schema34 = {"title":"Color","type":"string","pattern":"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$","description":"A hex colour (e.g. \"#2d4a7a\")."};
@@ -28,14 +28,15 @@ const func2 = (function ucs2length(str) {
 const pattern4 = new RegExp("^x-", "u");
 const pattern5 = new RegExp("^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", "u");
 const pattern6 = new RegExp("^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$", "u");
-const schema35 = {"title":"Category","type":"object","required":["id","label"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `category`."},"label":{"type":"string","minLength":1,"description":"Name shown in filters and lanes."},"color":{"$ref":"#/$defs/color","description":"Colour of the category's markers."},"description":{"$ref":"#/$defs/text","description":"What belongs to this category."}}};
+const schema35 = {"title":"Category","type":"object","required":["id","label"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `categories` and a yearly event's `category`."},"label":{"type":"string","minLength":1,"description":"Name of the category, matched by the search."},"color":{"$ref":"#/$defs/color","description":"Colour of the yearly events in this category, and of its subcategories that don't set one."},"description":{"$ref":"#/$defs/text","description":"What belongs to this category."},"subcategories":{"type":"array","description":"The visible parts of the category: each one is a filter in the story view and a lane in the axis view.","items":{"$ref":"#/$defs/subcategory"}}}};
 const schema36 = {"title":"Id","type":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","description":"Identifier: lowercase letters, digits and dashes (e.g. \"battle-of-caporetto\")."};
 const pattern7 = new RegExp("^[a-z0-9]+(-[a-z0-9]+)*$", "u");
+const schema39 = {"title":"Subcategory","type":"object","required":["id","label"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Unique among all subcategories; referenced by an event's `subcategory`."},"label":{"type":"string","minLength":1,"description":"Name shown in filters and lanes."},"color":{"$ref":"#/$defs/color","description":"Colour of the subcategory's markers (default: the category's)."},"description":{"$ref":"#/$defs/text","description":"What belongs to this subcategory."},"hidden":{"type":"boolean","description":"Hide its events until the reader turns it on (default false)."}}};
 
-function validate21(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate22(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate21.evaluated;
+const evaluated0 = validate22.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -64,7 +65,7 @@ vErrors.push(err1);
 errors++;
 }
 for(const key0 in data){
-if(!((((key0 === "id") || (key0 === "label")) || (key0 === "color")) || (key0 === "description"))){
+if(!(((((key0 === "id") || (key0 === "label")) || (key0 === "color")) || (key0 === "description")) || (key0 === "hidden"))){
 const err2 = {instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err2];
@@ -175,9 +176,9 @@ vErrors.push(err10);
 errors++;
 }
 }
-}
-else {
-const err11 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data.hidden !== undefined){
+if(typeof data.hidden !== "boolean"){
+const err11 = {instancePath:instancePath+"/hidden",schemaPath:"#/properties/hidden/type",keyword:"type",params:{type: "boolean"},message:"must be boolean"};
 if(vErrors === null){
 vErrors = [err11];
 }
@@ -186,19 +187,213 @@ vErrors.push(err11);
 }
 errors++;
 }
+}
+}
+else {
+const err12 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(vErrors === null){
+vErrors = [err12];
+}
+else {
+vErrors.push(err12);
+}
+errors++;
+}
+validate22.errors = vErrors;
+return errors === 0;
+}
+validate22.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+
+
+function validate21(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+let vErrors = null;
+let errors = 0;
+const evaluated0 = validate21.evaluated;
+if(evaluated0.dynamicProps){
+evaluated0.props = undefined;
+}
+if(evaluated0.dynamicItems){
+evaluated0.items = undefined;
+}
+if(data && typeof data == "object" && !Array.isArray(data)){
+if(data.id === undefined){
+const err0 = {instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: "id"},message:"must have required property '"+"id"+"'"};
+if(vErrors === null){
+vErrors = [err0];
+}
+else {
+vErrors.push(err0);
+}
+errors++;
+}
+if(data.label === undefined){
+const err1 = {instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: "label"},message:"must have required property '"+"label"+"'"};
+if(vErrors === null){
+vErrors = [err1];
+}
+else {
+vErrors.push(err1);
+}
+errors++;
+}
+for(const key0 in data){
+if(!(((((key0 === "id") || (key0 === "label")) || (key0 === "color")) || (key0 === "description")) || (key0 === "subcategories"))){
+const err2 = {instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0},message:"must NOT have additional properties"};
+if(vErrors === null){
+vErrors = [err2];
+}
+else {
+vErrors.push(err2);
+}
+errors++;
+}
+}
+if(data.id !== undefined){
+let data0 = data.id;
+if(typeof data0 === "string"){
+if(!pattern7.test(data0)){
+const err3 = {instancePath:instancePath+"/id",schemaPath:"#/$defs/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"},message:"must match pattern \""+"^[a-z0-9]+(-[a-z0-9]+)*$"+"\""};
+if(vErrors === null){
+vErrors = [err3];
+}
+else {
+vErrors.push(err3);
+}
+errors++;
+}
+}
+else {
+const err4 = {instancePath:instancePath+"/id",schemaPath:"#/$defs/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(vErrors === null){
+vErrors = [err4];
+}
+else {
+vErrors.push(err4);
+}
+errors++;
+}
+}
+if(data.label !== undefined){
+let data1 = data.label;
+if(typeof data1 === "string"){
+if(func2(data1) < 1){
+const err5 = {instancePath:instancePath+"/label",schemaPath:"#/properties/label/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+if(vErrors === null){
+vErrors = [err5];
+}
+else {
+vErrors.push(err5);
+}
+errors++;
+}
+}
+else {
+const err6 = {instancePath:instancePath+"/label",schemaPath:"#/properties/label/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(vErrors === null){
+vErrors = [err6];
+}
+else {
+vErrors.push(err6);
+}
+errors++;
+}
+}
+if(data.color !== undefined){
+let data2 = data.color;
+if(typeof data2 === "string"){
+if(!pattern5.test(data2)){
+const err7 = {instancePath:instancePath+"/color",schemaPath:"#/$defs/color/pattern",keyword:"pattern",params:{pattern: "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"},message:"must match pattern \""+"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"+"\""};
+if(vErrors === null){
+vErrors = [err7];
+}
+else {
+vErrors.push(err7);
+}
+errors++;
+}
+}
+else {
+const err8 = {instancePath:instancePath+"/color",schemaPath:"#/$defs/color/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(vErrors === null){
+vErrors = [err8];
+}
+else {
+vErrors.push(err8);
+}
+errors++;
+}
+}
+if(data.description !== undefined){
+let data3 = data.description;
+if(typeof data3 === "string"){
+if(func2(data3) < 1){
+const err9 = {instancePath:instancePath+"/description",schemaPath:"#/$defs/text/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+if(vErrors === null){
+vErrors = [err9];
+}
+else {
+vErrors.push(err9);
+}
+errors++;
+}
+}
+else {
+const err10 = {instancePath:instancePath+"/description",schemaPath:"#/$defs/text/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(vErrors === null){
+vErrors = [err10];
+}
+else {
+vErrors.push(err10);
+}
+errors++;
+}
+}
+if(data.subcategories !== undefined){
+let data4 = data.subcategories;
+if(Array.isArray(data4)){
+const len0 = data4.length;
+for(let i0=0; i0<len0; i0++){
+if(!(validate22(data4[i0], {instancePath:instancePath+"/subcategories/" + i0,parentData:data4,parentDataProperty:i0,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate22.errors : vErrors.concat(validate22.errors);
+errors = vErrors.length;
+}
+}
+}
+else {
+const err11 = {instancePath:instancePath+"/subcategories",schemaPath:"#/properties/subcategories/type",keyword:"type",params:{type: "array"},message:"must be array"};
+if(vErrors === null){
+vErrors = [err11];
+}
+else {
+vErrors.push(err11);
+}
+errors++;
+}
+}
+}
+else {
+const err12 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(vErrors === null){
+vErrors = [err12];
+}
+else {
+vErrors.push(err12);
+}
+errors++;
+}
 validate21.errors = vErrors;
 return errors === 0;
 }
 validate21.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-const schema39 = {"title":"Period","type":"object","required":["id","title","start","end"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `period`."},"title":{"type":"string","minLength":1,"description":"Name of the period."},"start":{"$ref":"#/$defs/timePoint","description":"When the period starts."},"end":{"$ref":"#/$defs/timePoint","description":"When the period ends (included)."},"color":{"$ref":"#/$defs/color","description":"Colour of the period's band."},"description":{"$ref":"#/$defs/text","description":"Shown under the period's header."}}};
-const schema41 = {"title":"TimePoint","type":"string","pattern":"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$","description":"A date with the precision you know: \"1915\", \"1915-05\" or \"1915-05-24\". Negative years are BCE (\"-490-09-12\" is 12 September 490 BCE); there is no year 0."};
-const pattern10 = new RegExp("^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$", "u");
+const schema43 = {"title":"Period","type":"object","required":["id","title","start","end"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id","description":"Referenced by an event's `period`."},"title":{"type":"string","minLength":1,"description":"Name of the period."},"start":{"$ref":"#/$defs/timePoint","description":"When the period starts."},"end":{"$ref":"#/$defs/timePoint","description":"When the period ends (included)."},"color":{"$ref":"#/$defs/color","description":"Colour of the period's band."},"description":{"$ref":"#/$defs/text","description":"Shown under the period's header."}}};
+const schema45 = {"title":"TimePoint","type":"string","pattern":"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$","description":"A date with the precision you know: \"1915\", \"1915-05\" or \"1915-05-24\". Negative years are BCE (\"-490-09-12\" is 12 September 490 BCE); there is no year 0."};
+const pattern12 = new RegExp("^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$", "u");
 
-function validate23(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate25(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate23.evaluated;
+const evaluated0 = validate25.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -311,7 +506,7 @@ errors++;
 if(data.start !== undefined){
 let data2 = data.start;
 if(typeof data2 === "string"){
-if(!pattern10.test(data2)){
+if(!pattern12.test(data2)){
 const err9 = {instancePath:instancePath+"/start",schemaPath:"#/$defs/timePoint/pattern",keyword:"pattern",params:{pattern: "^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"},message:"must match pattern \""+"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"+"\""};
 if(vErrors === null){
 vErrors = [err9];
@@ -336,7 +531,7 @@ errors++;
 if(data.end !== undefined){
 let data3 = data.end;
 if(typeof data3 === "string"){
-if(!pattern10.test(data3)){
+if(!pattern12.test(data3)){
 const err11 = {instancePath:instancePath+"/end",schemaPath:"#/$defs/timePoint/pattern",keyword:"pattern",params:{pattern: "^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"},message:"must match pattern \""+"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"+"\""};
 if(vErrors === null){
 vErrors = [err11];
@@ -419,20 +614,60 @@ vErrors.push(err17);
 }
 errors++;
 }
-validate23.errors = vErrors;
+validate25.errors = vErrors;
 return errors === 0;
 }
-validate23.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate25.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-const schema45 = {"title":"Event","type":"object","required":["id","title"],"additionalProperties":false,"patternProperties":{"^x-":{}},"oneOf":[{"required":["date"],"not":{"anyOf":[{"required":["start"]},{"required":["end"]}]}},{"required":["start","end"],"not":{"required":["date"]}}],"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline; used in links (`?event=<id>`)."},"title":{"type":"string","minLength":1,"description":"What happened, in a few words."},"date":{"$ref":"#/$defs/timePoint","description":"When it happened (a single moment). Use start + end for a span."},"start":{"$ref":"#/$defs/timePoint","description":"When the span starts (with `end`)."},"end":{"$ref":"#/$defs/timePoint","description":"When the span ends, included (with `start`)."},"dateLabel":{"type":"string","minLength":1,"description":"Text shown instead of the formatted date, e.g. for a fictional calendar (\"22 BBY\") or an approximate date (\"Spring 1916\")."},"category":{"$ref":"#/$defs/id","description":"Id of one of the timeline's categories."},"period":{"$ref":"#/$defs/id","description":"Id of one of the timeline's periods; by default the event belongs to the period that contains its date."},"tags":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true,"description":"Free keywords, matched by the search."},"importance":{"type":"integer","enum":[1,2,3],"description":"1 = minor, 2 = normal (default), 3 = major: major events stand out."},"description":{"$ref":"#/$defs/text","description":"The story of the event."},"image":{"$ref":"#/$defs/image","description":"An image of the event."},"links":{"type":"array","items":{"$ref":"#/$defs/link"},"description":"Where to read more."},"place":{"$ref":"#/$defs/place","description":"Where it happened."},"order":{"type":"integer","description":"Tie-breaker between events that start at the same time (lower first)."}}};
-const schema54 = {"title":"Link","type":"object","required":["label","url"],"additionalProperties":false,"properties":{"label":{"type":"string","minLength":1,"description":"Text of the link."},"url":{"type":"string","pattern":"^https?://","description":"An http(s) URL."}}};
-const schema55 = {"title":"Place","type":"object","required":["name"],"additionalProperties":false,"properties":{"name":{"type":"string","minLength":1,"description":"Name of the place."},"lat":{"type":"number","minimum":-90,"maximum":90,"description":"Latitude."},"lng":{"type":"number","minimum":-180,"maximum":180,"description":"Longitude."}}};
-const pattern20 = new RegExp("^https?://", "u");
+const schema49 = {"title":"Event","type":"object","required":["id","title"],"additionalProperties":false,"patternProperties":{"^x-":{}},"oneOf":[{"required":["date"],"not":{"anyOf":[{"required":["start"]},{"required":["end"]}]}},{"required":["start","end"],"not":{"required":["date"]}}],"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline; used in links (`?event=<id>`)."},"title":{"type":"string","minLength":1,"description":"What happened, in a few words."},"date":{"$ref":"#/$defs/timePoint","description":"When it happened (a single moment). Use start + end for a span."},"start":{"$ref":"#/$defs/timePoint","description":"When the span starts (with `end`)."},"end":{"$ref":"#/$defs/timePoint","description":"When the span ends, included (with `start`)."},"dateLabel":{"type":"string","minLength":1,"description":"Text shown instead of the formatted date, e.g. for a fictional calendar (\"22 BBY\") or an approximate date (\"Spring 1916\")."},"subcategory":{"$ref":"#/$defs/id","description":"Id of one of the timeline's subcategories: where the event is shown. The event also belongs to its category."},"categories":{"type":"array","items":{"$ref":"#/$defs/id"},"uniqueItems":true,"description":"Ids of other categories the event belongs to (the subcategory's one is implied)."},"period":{"$ref":"#/$defs/id","description":"Id of one of the timeline's periods; by default the event belongs to the period that contains its date."},"tags":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true,"description":"Free keywords, matched by the search."},"importance":{"type":"integer","enum":[1,2,3],"description":"1 = minor, 2 = normal (default), 3 = major: major events stand out."},"description":{"$ref":"#/$defs/text","description":"The story of the event."},"image":{"$ref":"#/$defs/image","description":"An image of the event."},"links":{"type":"array","items":{"$ref":"#/$defs/link"},"description":"Where to read more."},"place":{"$ref":"#/$defs/place","description":"Where it happened."},"order":{"type":"integer","description":"Tie-breaker between events that start at the same time (lower first)."}}};
+const schema59 = {"title":"Link","type":"object","required":["label","url"],"additionalProperties":false,"properties":{"label":{"type":"string","minLength":1,"description":"Text of the link."},"url":{"type":"string","pattern":"^https?://","description":"An http(s) URL."}}};
+const schema60 = {"title":"Place","type":"object","required":["name"],"additionalProperties":false,"properties":{"name":{"type":"string","minLength":1,"description":"Name of the place."},"lat":{"type":"number","minimum":-90,"maximum":90,"description":"Latitude."},"lng":{"type":"number","minimum":-180,"maximum":180,"description":"Longitude."}}};
+const func0 = (function equal(a, b) {
+  if (a === b) return true;
 
-function validate25(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+  if (a && b && typeof a == 'object' && typeof b == 'object') {
+    if (a.constructor !== b.constructor) return false;
+
+    var length, i, keys;
+    if (Array.isArray(a)) {
+      length = a.length;
+      if (length != b.length) return false;
+      for (i = length; i-- !== 0;)
+        if (!equal(a[i], b[i])) return false;
+      return true;
+    }
+
+
+
+    if (a.constructor === RegExp) return a.source === b.source && a.flags === b.flags;
+    if (a.valueOf !== Object.prototype.valueOf) return a.valueOf() === b.valueOf();
+    if (a.toString !== Object.prototype.toString) return a.toString() === b.toString();
+
+    keys = Object.keys(a);
+    length = keys.length;
+    if (length !== Object.keys(b).length) return false;
+
+    for (i = length; i-- !== 0;)
+      if (!Object.prototype.hasOwnProperty.call(b, keys[i])) return false;
+
+    for (i = length; i-- !== 0;) {
+      var key = keys[i];
+
+      if (!equal(a[key], b[key])) return false;
+    }
+
+    return true;
+  }
+
+  // true if both NaN, false otherwise
+  return a!==a && b!==b;
+});
+const pattern23 = new RegExp("^https?://", "u");
+
+function validate27(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate25.evaluated;
+const evaluated0 = validate27.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -653,7 +888,7 @@ vErrors.push(err11);
 errors++;
 }
 for(const key0 in data){
-if(!((func1.call(schema45.properties, key0)) || (pattern4.test(key0)))){
+if(!((func1.call(schema49.properties, key0)) || (pattern4.test(key0)))){
 const err12 = {instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err12];
@@ -717,7 +952,7 @@ errors++;
 if(data.date !== undefined){
 let data2 = data.date;
 if(typeof data2 === "string"){
-if(!pattern10.test(data2)){
+if(!pattern12.test(data2)){
 const err17 = {instancePath:instancePath+"/date",schemaPath:"#/$defs/timePoint/pattern",keyword:"pattern",params:{pattern: "^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"},message:"must match pattern \""+"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"+"\""};
 if(vErrors === null){
 vErrors = [err17];
@@ -742,7 +977,7 @@ errors++;
 if(data.start !== undefined){
 let data3 = data.start;
 if(typeof data3 === "string"){
-if(!pattern10.test(data3)){
+if(!pattern12.test(data3)){
 const err19 = {instancePath:instancePath+"/start",schemaPath:"#/$defs/timePoint/pattern",keyword:"pattern",params:{pattern: "^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"},message:"must match pattern \""+"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"+"\""};
 if(vErrors === null){
 vErrors = [err19];
@@ -767,7 +1002,7 @@ errors++;
 if(data.end !== undefined){
 let data4 = data.end;
 if(typeof data4 === "string"){
-if(!pattern10.test(data4)){
+if(!pattern12.test(data4)){
 const err21 = {instancePath:instancePath+"/end",schemaPath:"#/$defs/timePoint/pattern",keyword:"pattern",params:{pattern: "^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"},message:"must match pattern \""+"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"+"\""};
 if(vErrors === null){
 vErrors = [err21];
@@ -814,11 +1049,11 @@ vErrors.push(err24);
 errors++;
 }
 }
-if(data.category !== undefined){
-let data6 = data.category;
+if(data.subcategory !== undefined){
+let data6 = data.subcategory;
 if(typeof data6 === "string"){
 if(!pattern7.test(data6)){
-const err25 = {instancePath:instancePath+"/category",schemaPath:"#/$defs/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"},message:"must match pattern \""+"^[a-z0-9]+(-[a-z0-9]+)*$"+"\""};
+const err25 = {instancePath:instancePath+"/subcategory",schemaPath:"#/$defs/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"},message:"must match pattern \""+"^[a-z0-9]+(-[a-z0-9]+)*$"+"\""};
 if(vErrors === null){
 vErrors = [err25];
 }
@@ -829,7 +1064,7 @@ errors++;
 }
 }
 else {
-const err26 = {instancePath:instancePath+"/category",schemaPath:"#/$defs/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err26 = {instancePath:instancePath+"/subcategory",schemaPath:"#/$defs/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err26];
 }
@@ -839,11 +1074,15 @@ vErrors.push(err26);
 errors++;
 }
 }
-if(data.period !== undefined){
-let data7 = data.period;
-if(typeof data7 === "string"){
-if(!pattern7.test(data7)){
-const err27 = {instancePath:instancePath+"/period",schemaPath:"#/$defs/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"},message:"must match pattern \""+"^[a-z0-9]+(-[a-z0-9]+)*$"+"\""};
+if(data.categories !== undefined){
+let data7 = data.categories;
+if(Array.isArray(data7)){
+const len0 = data7.length;
+for(let i0=0; i0<len0; i0++){
+let data8 = data7[i0];
+if(typeof data8 === "string"){
+if(!pattern7.test(data8)){
+const err27 = {instancePath:instancePath+"/categories/" + i0,schemaPath:"#/$defs/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"},message:"must match pattern \""+"^[a-z0-9]+(-[a-z0-9]+)*$"+"\""};
 if(vErrors === null){
 vErrors = [err27];
 }
@@ -854,7 +1093,7 @@ errors++;
 }
 }
 else {
-const err28 = {instancePath:instancePath+"/period",schemaPath:"#/$defs/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err28 = {instancePath:instancePath+"/categories/" + i0,schemaPath:"#/$defs/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err28];
 }
@@ -864,15 +1103,14 @@ vErrors.push(err28);
 errors++;
 }
 }
-if(data.tags !== undefined){
-let data8 = data.tags;
-if(Array.isArray(data8)){
-const len0 = data8.length;
-for(let i0=0; i0<len0; i0++){
-let data9 = data8[i0];
-if(typeof data9 === "string"){
-if(func2(data9) < 1){
-const err29 = {instancePath:instancePath+"/tags/" + i0,schemaPath:"#/properties/tags/items/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+let i1 = data7.length;
+let j0;
+if(i1 > 1){
+outer0:
+for(;i1--;){
+for(j0 = i1; j0--;){
+if(func0(data7[i1], data7[j0])){
+const err29 = {instancePath:instancePath+"/categories",schemaPath:"#/properties/categories/uniqueItems",keyword:"uniqueItems",params:{i: i1, j: j0},message:"must NOT have duplicate items (items ## "+j0+" and "+i1+" are identical)"};
 if(vErrors === null){
 vErrors = [err29];
 }
@@ -880,10 +1118,14 @@ else {
 vErrors.push(err29);
 }
 errors++;
+break outer0;
+}
+}
+}
 }
 }
 else {
-const err30 = {instancePath:instancePath+"/tags/" + i0,schemaPath:"#/properties/tags/items/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err30 = {instancePath:instancePath+"/categories",schemaPath:"#/properties/categories/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err30];
 }
@@ -893,18 +1135,11 @@ vErrors.push(err30);
 errors++;
 }
 }
-let i1 = data8.length;
-let j0;
-if(i1 > 1){
-const indices0 = {};
-for(;i1--;){
-let item0 = data8[i1];
-if(typeof item0 !== "string"){
-continue;
-}
-if(typeof indices0[item0] == "number"){
-j0 = indices0[item0];
-const err31 = {instancePath:instancePath+"/tags",schemaPath:"#/properties/tags/uniqueItems",keyword:"uniqueItems",params:{i: i1, j: j0},message:"must NOT have duplicate items (items ## "+j0+" and "+i1+" are identical)"};
+if(data.period !== undefined){
+let data9 = data.period;
+if(typeof data9 === "string"){
+if(!pattern7.test(data9)){
+const err31 = {instancePath:instancePath+"/period",schemaPath:"#/$defs/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"},message:"must match pattern \""+"^[a-z0-9]+(-[a-z0-9]+)*$"+"\""};
 if(vErrors === null){
 vErrors = [err31];
 }
@@ -912,14 +1147,10 @@ else {
 vErrors.push(err31);
 }
 errors++;
-break;
-}
-indices0[item0] = i1;
-}
 }
 }
 else {
-const err32 = {instancePath:instancePath+"/tags",schemaPath:"#/properties/tags/type",keyword:"type",params:{type: "array"},message:"must be array"};
+const err32 = {instancePath:instancePath+"/period",schemaPath:"#/$defs/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err32];
 }
@@ -929,10 +1160,15 @@ vErrors.push(err32);
 errors++;
 }
 }
-if(data.importance !== undefined){
-let data10 = data.importance;
-if(!(((typeof data10 == "number") && (!(data10 % 1) && !isNaN(data10))) && (isFinite(data10)))){
-const err33 = {instancePath:instancePath+"/importance",schemaPath:"#/properties/importance/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+if(data.tags !== undefined){
+let data10 = data.tags;
+if(Array.isArray(data10)){
+const len1 = data10.length;
+for(let i2=0; i2<len1; i2++){
+let data11 = data10[i2];
+if(typeof data11 === "string"){
+if(func2(data11) < 1){
+const err33 = {instancePath:instancePath+"/tags/" + i2,schemaPath:"#/properties/tags/items/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err33];
 }
@@ -941,8 +1177,9 @@ vErrors.push(err33);
 }
 errors++;
 }
-if(!(((data10 === 1) || (data10 === 2)) || (data10 === 3))){
-const err34 = {instancePath:instancePath+"/importance",schemaPath:"#/properties/importance/enum",keyword:"enum",params:{allowedValues: schema45.properties.importance.enum},message:"must be equal to one of the allowed values"};
+}
+else {
+const err34 = {instancePath:instancePath+"/tags/" + i2,schemaPath:"#/properties/tags/items/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err34];
 }
@@ -952,11 +1189,18 @@ vErrors.push(err34);
 errors++;
 }
 }
-if(data.description !== undefined){
-let data11 = data.description;
-if(typeof data11 === "string"){
-if(func2(data11) < 1){
-const err35 = {instancePath:instancePath+"/description",schemaPath:"#/$defs/text/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+let i3 = data10.length;
+let j1;
+if(i3 > 1){
+const indices0 = {};
+for(;i3--;){
+let item0 = data10[i3];
+if(typeof item0 !== "string"){
+continue;
+}
+if(typeof indices0[item0] == "number"){
+j1 = indices0[item0];
+const err35 = {instancePath:instancePath+"/tags",schemaPath:"#/properties/tags/uniqueItems",keyword:"uniqueItems",params:{i: i3, j: j1},message:"must NOT have duplicate items (items ## "+j1+" and "+i3+" are identical)"};
 if(vErrors === null){
 vErrors = [err35];
 }
@@ -964,10 +1208,14 @@ else {
 vErrors.push(err35);
 }
 errors++;
+break;
+}
+indices0[item0] = i3;
+}
 }
 }
 else {
-const err36 = {instancePath:instancePath+"/description",schemaPath:"#/$defs/text/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err36 = {instancePath:instancePath+"/tags",schemaPath:"#/properties/tags/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err36];
 }
@@ -977,11 +1225,10 @@ vErrors.push(err36);
 errors++;
 }
 }
-if(data.image !== undefined){
-let data12 = data.image;
-if(data12 && typeof data12 == "object" && !Array.isArray(data12)){
-if(data12.src === undefined){
-const err37 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/required",keyword:"required",params:{missingProperty: "src"},message:"must have required property '"+"src"+"'"};
+if(data.importance !== undefined){
+let data12 = data.importance;
+if(!(((typeof data12 == "number") && (!(data12 % 1) && !isNaN(data12))) && (isFinite(data12)))){
+const err37 = {instancePath:instancePath+"/importance",schemaPath:"#/properties/importance/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err37];
 }
@@ -990,8 +1237,8 @@ vErrors.push(err37);
 }
 errors++;
 }
-if(data12.alt === undefined){
-const err38 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/required",keyword:"required",params:{missingProperty: "alt"},message:"must have required property '"+"alt"+"'"};
+if(!(((data12 === 1) || (data12 === 2)) || (data12 === 3))){
+const err38 = {instancePath:instancePath+"/importance",schemaPath:"#/properties/importance/enum",keyword:"enum",params:{allowedValues: schema49.properties.importance.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err38];
 }
@@ -1000,9 +1247,12 @@ vErrors.push(err38);
 }
 errors++;
 }
-for(const key1 in data12){
-if(!(((key1 === "src") || (key1 === "alt")) || (key1 === "credit"))){
-const err39 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1},message:"must NOT have additional properties"};
+}
+if(data.description !== undefined){
+let data13 = data.description;
+if(typeof data13 === "string"){
+if(func2(data13) < 1){
+const err39 = {instancePath:instancePath+"/description",schemaPath:"#/$defs/text/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err39];
 }
@@ -1012,11 +1262,8 @@ vErrors.push(err39);
 errors++;
 }
 }
-if(data12.src !== undefined){
-let data13 = data12.src;
-if(typeof data13 === "string"){
-if(func2(data13) < 1){
-const err40 = {instancePath:instancePath+"/image/src",schemaPath:"#/$defs/image/properties/src/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+else {
+const err40 = {instancePath:instancePath+"/description",schemaPath:"#/$defs/text/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err40];
 }
@@ -1026,8 +1273,11 @@ vErrors.push(err40);
 errors++;
 }
 }
-else {
-const err41 = {instancePath:instancePath+"/image/src",schemaPath:"#/$defs/image/properties/src/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data.image !== undefined){
+let data14 = data.image;
+if(data14 && typeof data14 == "object" && !Array.isArray(data14)){
+if(data14.src === undefined){
+const err41 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/required",keyword:"required",params:{missingProperty: "src"},message:"must have required property '"+"src"+"'"};
 if(vErrors === null){
 vErrors = [err41];
 }
@@ -1036,10 +1286,8 @@ vErrors.push(err41);
 }
 errors++;
 }
-}
-if(data12.alt !== undefined){
-if(typeof data12.alt !== "string"){
-const err42 = {instancePath:instancePath+"/image/alt",schemaPath:"#/$defs/image/properties/alt/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data14.alt === undefined){
+const err42 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/required",keyword:"required",params:{missingProperty: "alt"},message:"must have required property '"+"alt"+"'"};
 if(vErrors === null){
 vErrors = [err42];
 }
@@ -1048,12 +1296,9 @@ vErrors.push(err42);
 }
 errors++;
 }
-}
-if(data12.credit !== undefined){
-let data15 = data12.credit;
-if(typeof data15 === "string"){
-if(func2(data15) < 1){
-const err43 = {instancePath:instancePath+"/image/credit",schemaPath:"#/$defs/image/properties/credit/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+for(const key1 in data14){
+if(!(((key1 === "src") || (key1 === "alt")) || (key1 === "credit"))){
+const err43 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err43];
 }
@@ -1063,8 +1308,11 @@ vErrors.push(err43);
 errors++;
 }
 }
-else {
-const err44 = {instancePath:instancePath+"/image/credit",schemaPath:"#/$defs/image/properties/credit/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data14.src !== undefined){
+let data15 = data14.src;
+if(typeof data15 === "string"){
+if(func2(data15) < 1){
+const err44 = {instancePath:instancePath+"/image/src",schemaPath:"#/$defs/image/properties/src/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err44];
 }
@@ -1074,9 +1322,8 @@ vErrors.push(err44);
 errors++;
 }
 }
-}
 else {
-const err45 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/type",keyword:"type",params:{type: "object"},message:"must be object"};
+const err45 = {instancePath:instancePath+"/image/src",schemaPath:"#/$defs/image/properties/src/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err45];
 }
@@ -1086,15 +1333,9 @@ vErrors.push(err45);
 errors++;
 }
 }
-if(data.links !== undefined){
-let data16 = data.links;
-if(Array.isArray(data16)){
-const len1 = data16.length;
-for(let i2=0; i2<len1; i2++){
-let data17 = data16[i2];
-if(data17 && typeof data17 == "object" && !Array.isArray(data17)){
-if(data17.label === undefined){
-const err46 = {instancePath:instancePath+"/links/" + i2,schemaPath:"#/$defs/link/required",keyword:"required",params:{missingProperty: "label"},message:"must have required property '"+"label"+"'"};
+if(data14.alt !== undefined){
+if(typeof data14.alt !== "string"){
+const err46 = {instancePath:instancePath+"/image/alt",schemaPath:"#/$defs/image/properties/alt/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err46];
 }
@@ -1103,8 +1344,12 @@ vErrors.push(err46);
 }
 errors++;
 }
-if(data17.url === undefined){
-const err47 = {instancePath:instancePath+"/links/" + i2,schemaPath:"#/$defs/link/required",keyword:"required",params:{missingProperty: "url"},message:"must have required property '"+"url"+"'"};
+}
+if(data14.credit !== undefined){
+let data17 = data14.credit;
+if(typeof data17 === "string"){
+if(func2(data17) < 1){
+const err47 = {instancePath:instancePath+"/image/credit",schemaPath:"#/$defs/image/properties/credit/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err47];
 }
@@ -1113,9 +1358,9 @@ vErrors.push(err47);
 }
 errors++;
 }
-for(const key2 in data17){
-if(!((key2 === "label") || (key2 === "url"))){
-const err48 = {instancePath:instancePath+"/links/" + i2,schemaPath:"#/$defs/link/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2},message:"must NOT have additional properties"};
+}
+else {
+const err48 = {instancePath:instancePath+"/image/credit",schemaPath:"#/$defs/image/properties/credit/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err48];
 }
@@ -1125,11 +1370,9 @@ vErrors.push(err48);
 errors++;
 }
 }
-if(data17.label !== undefined){
-let data18 = data17.label;
-if(typeof data18 === "string"){
-if(func2(data18) < 1){
-const err49 = {instancePath:instancePath+"/links/" + i2+"/label",schemaPath:"#/$defs/link/properties/label/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+}
+else {
+const err49 = {instancePath:instancePath+"/image",schemaPath:"#/$defs/image/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err49];
 }
@@ -1139,8 +1382,15 @@ vErrors.push(err49);
 errors++;
 }
 }
-else {
-const err50 = {instancePath:instancePath+"/links/" + i2+"/label",schemaPath:"#/$defs/link/properties/label/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data.links !== undefined){
+let data18 = data.links;
+if(Array.isArray(data18)){
+const len2 = data18.length;
+for(let i4=0; i4<len2; i4++){
+let data19 = data18[i4];
+if(data19 && typeof data19 == "object" && !Array.isArray(data19)){
+if(data19.label === undefined){
+const err50 = {instancePath:instancePath+"/links/" + i4,schemaPath:"#/$defs/link/required",keyword:"required",params:{missingProperty: "label"},message:"must have required property '"+"label"+"'"};
 if(vErrors === null){
 vErrors = [err50];
 }
@@ -1149,12 +1399,8 @@ vErrors.push(err50);
 }
 errors++;
 }
-}
-if(data17.url !== undefined){
-let data19 = data17.url;
-if(typeof data19 === "string"){
-if(!pattern20.test(data19)){
-const err51 = {instancePath:instancePath+"/links/" + i2+"/url",schemaPath:"#/$defs/link/properties/url/pattern",keyword:"pattern",params:{pattern: "^https?://"},message:"must match pattern \""+"^https?://"+"\""};
+if(data19.url === undefined){
+const err51 = {instancePath:instancePath+"/links/" + i4,schemaPath:"#/$defs/link/required",keyword:"required",params:{missingProperty: "url"},message:"must have required property '"+"url"+"'"};
 if(vErrors === null){
 vErrors = [err51];
 }
@@ -1163,9 +1409,9 @@ vErrors.push(err51);
 }
 errors++;
 }
-}
-else {
-const err52 = {instancePath:instancePath+"/links/" + i2+"/url",schemaPath:"#/$defs/link/properties/url/type",keyword:"type",params:{type: "string"},message:"must be string"};
+for(const key2 in data19){
+if(!((key2 === "label") || (key2 === "url"))){
+const err52 = {instancePath:instancePath+"/links/" + i4,schemaPath:"#/$defs/link/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err52];
 }
@@ -1175,9 +1421,11 @@ vErrors.push(err52);
 errors++;
 }
 }
-}
-else {
-const err53 = {instancePath:instancePath+"/links/" + i2,schemaPath:"#/$defs/link/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data19.label !== undefined){
+let data20 = data19.label;
+if(typeof data20 === "string"){
+if(func2(data20) < 1){
+const err53 = {instancePath:instancePath+"/links/" + i4+"/label",schemaPath:"#/$defs/link/properties/label/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err53];
 }
@@ -1187,9 +1435,8 @@ vErrors.push(err53);
 errors++;
 }
 }
-}
 else {
-const err54 = {instancePath:instancePath+"/links",schemaPath:"#/properties/links/type",keyword:"type",params:{type: "array"},message:"must be array"};
+const err54 = {instancePath:instancePath+"/links/" + i4+"/label",schemaPath:"#/$defs/link/properties/label/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err54];
 }
@@ -1199,11 +1446,11 @@ vErrors.push(err54);
 errors++;
 }
 }
-if(data.place !== undefined){
-let data20 = data.place;
-if(data20 && typeof data20 == "object" && !Array.isArray(data20)){
-if(data20.name === undefined){
-const err55 = {instancePath:instancePath+"/place",schemaPath:"#/$defs/place/required",keyword:"required",params:{missingProperty: "name"},message:"must have required property '"+"name"+"'"};
+if(data19.url !== undefined){
+let data21 = data19.url;
+if(typeof data21 === "string"){
+if(!pattern23.test(data21)){
+const err55 = {instancePath:instancePath+"/links/" + i4+"/url",schemaPath:"#/$defs/link/properties/url/pattern",keyword:"pattern",params:{pattern: "^https?://"},message:"must match pattern \""+"^https?://"+"\""};
 if(vErrors === null){
 vErrors = [err55];
 }
@@ -1212,9 +1459,9 @@ vErrors.push(err55);
 }
 errors++;
 }
-for(const key3 in data20){
-if(!(((key3 === "name") || (key3 === "lat")) || (key3 === "lng"))){
-const err56 = {instancePath:instancePath+"/place",schemaPath:"#/$defs/place/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key3},message:"must NOT have additional properties"};
+}
+else {
+const err56 = {instancePath:instancePath+"/links/" + i4+"/url",schemaPath:"#/$defs/link/properties/url/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err56];
 }
@@ -1224,11 +1471,9 @@ vErrors.push(err56);
 errors++;
 }
 }
-if(data20.name !== undefined){
-let data21 = data20.name;
-if(typeof data21 === "string"){
-if(func2(data21) < 1){
-const err57 = {instancePath:instancePath+"/place/name",schemaPath:"#/$defs/place/properties/name/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+}
+else {
+const err57 = {instancePath:instancePath+"/links/" + i4,schemaPath:"#/$defs/link/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err57];
 }
@@ -1238,8 +1483,9 @@ vErrors.push(err57);
 errors++;
 }
 }
+}
 else {
-const err58 = {instancePath:instancePath+"/place/name",schemaPath:"#/$defs/place/properties/name/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err58 = {instancePath:instancePath+"/links",schemaPath:"#/properties/links/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err58];
 }
@@ -1249,11 +1495,11 @@ vErrors.push(err58);
 errors++;
 }
 }
-if(data20.lat !== undefined){
-let data22 = data20.lat;
-if((typeof data22 == "number") && (isFinite(data22))){
-if(data22 > 90 || isNaN(data22)){
-const err59 = {instancePath:instancePath+"/place/lat",schemaPath:"#/$defs/place/properties/lat/maximum",keyword:"maximum",params:{comparison: "<=", limit: 90},message:"must be <= 90"};
+if(data.place !== undefined){
+let data22 = data.place;
+if(data22 && typeof data22 == "object" && !Array.isArray(data22)){
+if(data22.name === undefined){
+const err59 = {instancePath:instancePath+"/place",schemaPath:"#/$defs/place/required",keyword:"required",params:{missingProperty: "name"},message:"must have required property '"+"name"+"'"};
 if(vErrors === null){
 vErrors = [err59];
 }
@@ -1262,8 +1508,9 @@ vErrors.push(err59);
 }
 errors++;
 }
-if(data22 < -90 || isNaN(data22)){
-const err60 = {instancePath:instancePath+"/place/lat",schemaPath:"#/$defs/place/properties/lat/minimum",keyword:"minimum",params:{comparison: ">=", limit: -90},message:"must be >= -90"};
+for(const key3 in data22){
+if(!(((key3 === "name") || (key3 === "lat")) || (key3 === "lng"))){
+const err60 = {instancePath:instancePath+"/place",schemaPath:"#/$defs/place/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key3},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err60];
 }
@@ -1273,8 +1520,11 @@ vErrors.push(err60);
 errors++;
 }
 }
-else {
-const err61 = {instancePath:instancePath+"/place/lat",schemaPath:"#/$defs/place/properties/lat/type",keyword:"type",params:{type: "number"},message:"must be number"};
+if(data22.name !== undefined){
+let data23 = data22.name;
+if(typeof data23 === "string"){
+if(func2(data23) < 1){
+const err61 = {instancePath:instancePath+"/place/name",schemaPath:"#/$defs/place/properties/name/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err61];
 }
@@ -1284,11 +1534,8 @@ vErrors.push(err61);
 errors++;
 }
 }
-if(data20.lng !== undefined){
-let data23 = data20.lng;
-if((typeof data23 == "number") && (isFinite(data23))){
-if(data23 > 180 || isNaN(data23)){
-const err62 = {instancePath:instancePath+"/place/lng",schemaPath:"#/$defs/place/properties/lng/maximum",keyword:"maximum",params:{comparison: "<=", limit: 180},message:"must be <= 180"};
+else {
+const err62 = {instancePath:instancePath+"/place/name",schemaPath:"#/$defs/place/properties/name/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err62];
 }
@@ -1297,8 +1544,12 @@ vErrors.push(err62);
 }
 errors++;
 }
-if(data23 < -180 || isNaN(data23)){
-const err63 = {instancePath:instancePath+"/place/lng",schemaPath:"#/$defs/place/properties/lng/minimum",keyword:"minimum",params:{comparison: ">=", limit: -180},message:"must be >= -180"};
+}
+if(data22.lat !== undefined){
+let data24 = data22.lat;
+if((typeof data24 == "number") && (isFinite(data24))){
+if(data24 > 90 || isNaN(data24)){
+const err63 = {instancePath:instancePath+"/place/lat",schemaPath:"#/$defs/place/properties/lat/maximum",keyword:"maximum",params:{comparison: "<=", limit: 90},message:"must be <= 90"};
 if(vErrors === null){
 vErrors = [err63];
 }
@@ -1307,9 +1558,8 @@ vErrors.push(err63);
 }
 errors++;
 }
-}
-else {
-const err64 = {instancePath:instancePath+"/place/lng",schemaPath:"#/$defs/place/properties/lng/type",keyword:"type",params:{type: "number"},message:"must be number"};
+if(data24 < -90 || isNaN(data24)){
+const err64 = {instancePath:instancePath+"/place/lat",schemaPath:"#/$defs/place/properties/lat/minimum",keyword:"minimum",params:{comparison: ">=", limit: -90},message:"must be >= -90"};
 if(vErrors === null){
 vErrors = [err64];
 }
@@ -1319,9 +1569,8 @@ vErrors.push(err64);
 errors++;
 }
 }
-}
 else {
-const err65 = {instancePath:instancePath+"/place",schemaPath:"#/$defs/place/type",keyword:"type",params:{type: "object"},message:"must be object"};
+const err65 = {instancePath:instancePath+"/place/lat",schemaPath:"#/$defs/place/properties/lat/type",keyword:"type",params:{type: "number"},message:"must be number"};
 if(vErrors === null){
 vErrors = [err65];
 }
@@ -1331,10 +1580,11 @@ vErrors.push(err65);
 errors++;
 }
 }
-if(data.order !== undefined){
-let data24 = data.order;
-if(!(((typeof data24 == "number") && (!(data24 % 1) && !isNaN(data24))) && (isFinite(data24)))){
-const err66 = {instancePath:instancePath+"/order",schemaPath:"#/properties/order/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+if(data22.lng !== undefined){
+let data25 = data22.lng;
+if((typeof data25 == "number") && (isFinite(data25))){
+if(data25 > 180 || isNaN(data25)){
+const err66 = {instancePath:instancePath+"/place/lng",schemaPath:"#/$defs/place/properties/lng/maximum",keyword:"maximum",params:{comparison: "<=", limit: 180},message:"must be <= 180"};
 if(vErrors === null){
 vErrors = [err66];
 }
@@ -1343,10 +1593,8 @@ vErrors.push(err66);
 }
 errors++;
 }
-}
-}
-else {
-const err67 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data25 < -180 || isNaN(data25)){
+const err67 = {instancePath:instancePath+"/place/lng",schemaPath:"#/$defs/place/properties/lng/minimum",keyword:"minimum",params:{comparison: ">=", limit: -180},message:"must be >= -180"};
 if(vErrors === null){
 vErrors = [err67];
 }
@@ -1355,19 +1603,67 @@ vErrors.push(err67);
 }
 errors++;
 }
-validate25.errors = vErrors;
+}
+else {
+const err68 = {instancePath:instancePath+"/place/lng",schemaPath:"#/$defs/place/properties/lng/type",keyword:"type",params:{type: "number"},message:"must be number"};
+if(vErrors === null){
+vErrors = [err68];
+}
+else {
+vErrors.push(err68);
+}
+errors++;
+}
+}
+}
+else {
+const err69 = {instancePath:instancePath+"/place",schemaPath:"#/$defs/place/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(vErrors === null){
+vErrors = [err69];
+}
+else {
+vErrors.push(err69);
+}
+errors++;
+}
+}
+if(data.order !== undefined){
+let data26 = data.order;
+if(!(((typeof data26 == "number") && (!(data26 % 1) && !isNaN(data26))) && (isFinite(data26)))){
+const err70 = {instancePath:instancePath+"/order",schemaPath:"#/properties/order/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+if(vErrors === null){
+vErrors = [err70];
+}
+else {
+vErrors.push(err70);
+}
+errors++;
+}
+}
+}
+else {
+const err71 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(vErrors === null){
+vErrors = [err71];
+}
+else {
+vErrors.push(err71);
+}
+errors++;
+}
+validate27.errors = vErrors;
 return errors === 0;
 }
-validate25.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate27.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-const schema56 = {"title":"YearlyEvent","type":"object","required":["id","title","date"],"additionalProperties":false,"patternProperties":{"^x-":{}},"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline (events included)."},"title":{"type":"string","minLength":1,"description":"What comes back every year (e.g. \"Ryu's birthday\")."},"date":{"$ref":"#/$defs/monthDay","description":"The day of the year."},"category":{"$ref":"#/$defs/id","description":"Id of one of the timeline's categories."},"description":{"$ref":"#/$defs/text","description":"More about it."},"image":{"$ref":"#/$defs/image","description":"An image."},"since":{"$ref":"#/$defs/timePoint","description":"Optional first occurrence or debut (e.g. the year a character first appeared)."}}};
-const schema58 = {"title":"MonthDay","type":"string","pattern":"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$","description":"A day of the year without the year: \"--MM-DD\" (e.g. \"--07-21\")."};
-const pattern23 = new RegExp("^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "u");
+const schema61 = {"title":"YearlyEvent","type":"object","required":["id","title","date"],"additionalProperties":false,"patternProperties":{"^x-":{}},"properties":{"id":{"$ref":"#/$defs/id","description":"Unique in the timeline (events included)."},"title":{"type":"string","minLength":1,"description":"What comes back every year (e.g. \"Ryu's birthday\")."},"date":{"$ref":"#/$defs/monthDay","description":"The day of the year."},"category":{"$ref":"#/$defs/id","description":"Id of one of the timeline's categories."},"description":{"$ref":"#/$defs/text","description":"More about it."},"image":{"$ref":"#/$defs/image","description":"An image."},"since":{"$ref":"#/$defs/timePoint","description":"Optional first occurrence or debut (e.g. the year a character first appeared)."}}};
+const schema63 = {"title":"MonthDay","type":"string","pattern":"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$","description":"A day of the year without the year: \"--MM-DD\" (e.g. \"--07-21\")."};
+const pattern26 = new RegExp("^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "u");
 
-function validate27(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate29(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate27.evaluated;
+const evaluated0 = validate29.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1470,7 +1766,7 @@ errors++;
 if(data.date !== undefined){
 let data2 = data.date;
 if(typeof data2 === "string"){
-if(!pattern23.test(data2)){
+if(!pattern26.test(data2)){
 const err8 = {instancePath:instancePath+"/date",schemaPath:"#/$defs/monthDay/pattern",keyword:"pattern",params:{pattern: "^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},message:"must match pattern \""+"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"+"\""};
 if(vErrors === null){
 vErrors = [err8];
@@ -1654,7 +1950,7 @@ errors++;
 if(data.since !== undefined){
 let data9 = data.since;
 if(typeof data9 === "string"){
-if(!pattern10.test(data9)){
+if(!pattern12.test(data9)){
 const err23 = {instancePath:instancePath+"/since",schemaPath:"#/$defs/timePoint/pattern",keyword:"pattern",params:{pattern: "^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"},message:"must match pattern \""+"^-?[0-9]{1,6}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"+"\""};
 if(vErrors === null){
 vErrors = [err23];
@@ -1687,10 +1983,10 @@ vErrors.push(err25);
 }
 errors++;
 }
-validate27.errors = vErrors;
+validate29.errors = vErrors;
 return errors === 0;
 }
-validate27.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate29.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
 function validate20(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
@@ -2075,8 +2371,8 @@ let data14 = data.periods;
 if(Array.isArray(data14)){
 const len2 = data14.length;
 for(let i3=0; i3<len2; i3++){
-if(!(validate23(data14[i3], {instancePath:instancePath+"/periods/" + i3,parentData:data14,parentDataProperty:i3,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate23.errors : vErrors.concat(validate23.errors);
+if(!(validate25(data14[i3], {instancePath:instancePath+"/periods/" + i3,parentData:data14,parentDataProperty:i3,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate25.errors : vErrors.concat(validate25.errors);
 errors = vErrors.length;
 }
 }
@@ -2107,8 +2403,8 @@ errors++;
 }
 const len3 = data16.length;
 for(let i4=0; i4<len3; i4++){
-if(!(validate25(data16[i4], {instancePath:instancePath+"/events/" + i4,parentData:data16,parentDataProperty:i4,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate25.errors : vErrors.concat(validate25.errors);
+if(!(validate27(data16[i4], {instancePath:instancePath+"/events/" + i4,parentData:data16,parentDataProperty:i4,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate27.errors : vErrors.concat(validate27.errors);
 errors = vErrors.length;
 }
 }
@@ -2129,8 +2425,8 @@ let data18 = data.yearly;
 if(Array.isArray(data18)){
 const len4 = data18.length;
 for(let i5=0; i5<len4; i5++){
-if(!(validate27(data18[i5], {instancePath:instancePath+"/yearly/" + i5,parentData:data18,parentDataProperty:i5,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate27.errors : vErrors.concat(validate27.errors);
+if(!(validate29(data18[i5], {instancePath:instancePath+"/yearly/" + i5,parentData:data18,parentDataProperty:i5,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate29.errors : vErrors.concat(validate29.errors);
 errors = vErrors.length;
 }
 }

@@ -18,7 +18,7 @@ export default function TimelineLayout() {
   const { pathname } = useLocation()
   const [params, setParams] = useSearchParams()
   const view = useMemo(() => timelineView(timeline), [timeline])
-  const filters = useMemo(() => readFilters(params), [params])
+  const filters = useMemo(() => readFilters(params, view.defaultHidden), [params, view.defaultHidden])
   const shown = useMemo(() => view.events.filter((event) => matches(event, filters)), [view, filters])
   const selectedId = params.get('event') ?? undefined
   // the static pages are served with a trailing slash (/street-fighter/, /street-fighter/axis/)
@@ -31,8 +31,8 @@ export default function TimelineLayout() {
   }, [timeline.title])
 
   const setFilters = useCallback(
-    (next: Filters) => setParams((current) => writeFilters(current, next), { replace: true, preventScrollReset: true }),
-    [setParams],
+    (next: Filters) => setParams((current) => writeFilters(current, next, view.defaultHidden), { replace: true, preventScrollReset: true }),
+    [setParams, view.defaultHidden],
   )
   const select = useCallback(
     (id: string | undefined) =>
@@ -101,7 +101,7 @@ export default function TimelineLayout() {
               To scale
             </Link>
           </nav>
-          <FilterBar categories={view.categories} events={view.events} filters={filters} onChange={setFilters} shownCount={shown.length} />
+          <FilterBar view={view} filters={filters} onChange={setFilters} shownCount={shown.length} />
         </div>
 
         <Outlet context={context} />

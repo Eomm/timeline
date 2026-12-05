@@ -14,11 +14,11 @@ interface Props {
   headingLevel?: 2 | 3
 }
 
-/** One entry of the track listing: date in the margin, then title, category, story, place and links. */
+/** One entry of the track listing: date in the margin, then title, subcategory, story, place and links. */
 export default function EventEntry({ event, locale, href, selected, headingLevel = 3 }: Props) {
   const Heading = `h${headingLevel}` as const
   const importance = event.importance ?? 2
-  const style = event.categoryView ? ({ '--category': event.categoryView.color } as CSSProperties) : undefined
+  const style = event.subcategoryView ? ({ '--category': event.subcategoryView.color } as CSSProperties) : undefined
   return (
     <article
       id={`event-${event.id}`}
@@ -35,12 +35,12 @@ export default function EventEntry({ event, locale, href, selected, headingLevel
         <Heading className="entry-title" tabIndex={-1}>
           {event.title}
         </Heading>
-        {(event.categoryView || event.place) && (
+        {(event.subcategoryView || event.place) && (
           <ul className="entry-meta">
-            {event.categoryView && (
+            {event.subcategoryView && (
               <li className="entry-category">
                 <span className="swatch" aria-hidden="true" />
-                {event.categoryView.label}
+                {event.subcategoryView.fullLabel}
               </li>
             )}
             {event.place && (

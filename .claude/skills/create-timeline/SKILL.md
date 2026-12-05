@@ -40,9 +40,15 @@ Wikipedia, publisher pages), and put the best source in the event's `links`.
 
 - **Slug**: lowercase words joined by dashes, short and stable (`italian-front-ww1`, `zelda-series`). It is the
   URL, so don't rename it later.
-- **Categories (2 to 5)**: the kinds of events the reader will want to filter by (battles / politics / command;
-  main series / updates / spin-offs / film & TV). Each one becomes a lane in the axis view. Give each a distinct,
-  mid-to-dark `color`. Category colours appear as small swatches next to their label, never as large fields.
+- **Categories and subcategories**: categories group events but are not shown; their subcategories are what the
+  reader filters by and the lanes of the axis view (see "Categories" in `schema/README.md`).
+  - For plain kinds of events (battles / politics / command; main series / updates / spin-offs), make 2 to 5
+    categories, each with one subcategory of the same id and label.
+  - To split a category in visible parts (a team's JP / EU releases), give it several subcategories, and set
+    `"hidden": true` on the ones the reader should turn on themselves.
+  - Each event gets at most one `subcategory`. Use `categories` for other groups it belongs to.
+  - Aim for 2 to 8 lanes. Give each subcategory a distinct, mid-to-dark colour (it defaults to its category's).
+    Colours appear as small swatches next to their label, never as large fields.
 - **Periods (3 to 7)**: named phases that together cover the whole timeline without gaps (eras, campaigns,
   console generations, seasons). Every event should fall inside one, otherwise the check warns. A period's
   `end` is included: `"1916"` to `"1916"` is the whole year.
@@ -91,7 +97,7 @@ npm run dev                    # open http://localhost:5173/timeline/<slug>/ and
 
 Tell the user:
 - the file path and URL (`/timeline/<slug>/`);
-- the counts (events, periods, categories, yearly dates);
+- the counts (events, periods, categories and subcategories, yearly dates);
 - **the facts you could not fully verify**, each with the value you chose and why;
 - that it is committed on a branch and not pushed. Follow the repository's rules: never push without explicit
   confirmation.

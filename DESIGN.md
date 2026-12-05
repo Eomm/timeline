@@ -219,14 +219,14 @@ A date margin column and a body: title, meta line (category swatch and label, pl
 
 ### Buttons and toggles
 - **Quiet button:** ink-soft label in Big Shoulders on a pill. On hover the ink darkens over a 7% ink wash.
-- **Category toggle:** a pill with a swatch, label and count. When on, it is tinted by the category. When off, it is struck through with a hollow swatch.
+- **Category toggle:** one per subcategory: a pill with a swatch, label and count. When on, it is tinted by the subcategory. When off, it is struck through with a hollow swatch. A category's toggles sit together, after the category's name in small soft display type when their labels need it ("Core team: JP releases, EU releases").
 - **View switch:** two pill links. The current one is solid ink with board text.
 
 ### Inputs
 The search field is a pill with a 1px rule border and a leading search icon. On focus the border turns house blue with a 2px house-tinted outline.
 
 ### Axis chart
-Ticks across the top (Big Shoulders, adaptive from millennia down to days), solid period bands in cloth alternating with a 26% wash, and one lane per category with a swatch label. Items are buttons packed into rows so labels never collide. The selected item gets the wash and an underline, and its full entry appears below the chart, never in an overlay.
+Ticks across the top (Big Shoulders, adaptive from millennia down to days), solid period bands in cloth alternating with a 26% wash, and one lane per subcategory with a swatch label. Items are buttons packed into rows so labels never collide. The selected item gets the wash and an underline, and its full entry appears below the chart, never in an overlay.
 
 ## Do's and Don'ts
 

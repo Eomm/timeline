@@ -49,7 +49,7 @@
     },
     "categories": {
       "type": "array",
-      "description": "Kinds of events. They become filters in the story view and lanes in the axis view.",
+      "description": "Groups of events, not shown in the timeline. Their subcategories are the filters in the story view and the lanes in the axis view.",
       "items": { "$ref": "#/$defs/category" }
     },
     "periods": {
@@ -149,10 +149,31 @@
       "required": ["id", "label"],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id", "description": "Referenced by an event's `category`." },
+        "id": { "$ref": "#/$defs/id", "description": "Referenced by an event's `categories` and a yearly event's `category`." },
+        "label": { "type": "string", "minLength": 1, "description": "Name of the category, matched by the search." },
+        "color": {
+          "$ref": "#/$defs/color",
+          "description": "Colour of the yearly events in this category, and of its subcategories that don't set one."
+        },
+        "description": { "$ref": "#/$defs/text", "description": "What belongs to this category." },
+        "subcategories": {
+          "type": "array",
+          "description": "The visible parts of the category: each one is a filter in the story view and a lane in the axis view.",
+          "items": { "$ref": "#/$defs/subcategory" }
+        }
+      }
+    },
+    "subcategory": {
+      "title": "Subcategory",
+      "type": "object",
+      "required": ["id", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Unique among all subcategories; referenced by an event's `subcategory`." },
         "label": { "type": "string", "minLength": 1, "description": "Name shown in filters and lanes." },
-        "color": { "$ref": "#/$defs/color", "description": "Colour of the category's markers." },
-        "description": { "$ref": "#/$defs/text", "description": "What belongs to this category." }
+        "color": { "$ref": "#/$defs/color", "description": "Colour of the subcategory's markers (default: the category's)." },
+        "description": { "$ref": "#/$defs/text", "description": "What belongs to this subcategory." },
+        "hidden": { "type": "boolean", "description": "Hide its events until the reader turns it on (default false)." }
       }
     },
     "period": {
@@ -192,7 +213,16 @@
           "minLength": 1,
           "description": "Text shown instead of the formatted date, e.g. for a fictional calendar (\"22 BBY\") or an approximate date (\"Spring 1916\")."
         },
-        "category": { "$ref": "#/$defs/id", "description": "Id of one of the timeline's categories." },
+        "subcategory": {
+          "$ref": "#/$defs/id",
+          "description": "Id of one of the timeline's subcategories: where the event is shown. The event also belongs to its category."
+        },
+        "categories": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true,
+          "description": "Ids of other categories the event belongs to (the subcategory's one is implied)."
+        },
         "period": {
           "$ref": "#/$defs/id",
           "description": "Id of one of the timeline's periods; by default the event belongs to the period that contains its date."

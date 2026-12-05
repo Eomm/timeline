@@ -7,8 +7,23 @@
   "accent": "#2d4a7a",
   "locale": "en-GB",
   "categories": [
-    { "id": "first-kind", "label": "First kind", "color": "#a3402d", "description": "What belongs here." },
-    { "id": "second-kind", "label": "Second kind", "color": "#35608a", "description": "What belongs here." }
+    {
+      "id": "first-kind",
+      "label": "First kind",
+      "color": "#a3402d",
+      "description": "What belongs here.",
+      "subcategories": [{ "id": "first-kind", "label": "First kind" }]
+    },
+    {
+      "id": "second-kind",
+      "label": "Second kind",
+      "color": "#35608a",
+      "description": "What belongs here.",
+      "subcategories": [
+        { "id": "second-kind-main", "label": "Main" },
+        { "id": "second-kind-extra", "label": "Extras", "color": "#6d97c2", "hidden": true }
+      ]
+    }
   ],
   "periods": [
     { "id": "opening", "title": "The opening phase", "start": "1900", "end": "1909", "description": "One sentence on this phase." },
@@ -19,7 +34,7 @@
       "id": "a-moment",
       "title": "Something happened",
       "date": "1903-06-14",
-      "category": "first-kind",
+      "subcategory": "first-kind",
       "importance": 3,
       "description": "Why it matters, in a sentence or two.",
       "place": { "name": "Somewhere", "lat": 45.0, "lng": 9.0 },
@@ -30,7 +45,7 @@
       "title": "Something that lasted",
       "start": "1912-03",
       "end": "1914",
-      "category": "second-kind",
+      "subcategory": "second-kind-main",
       "description": "What happened over that time."
     }
   ],

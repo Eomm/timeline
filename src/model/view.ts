@@ -1,7 +1,7 @@
 // What the pages need from a timeline, computed once: spans, categories with colours, periods, the domain.
 import { formatPoint, formatRange } from './time.ts'
 import { eventSpan, periodOf, periodSpan, type Span } from './timeline.ts'
-import type { Category, Event, Period, Timeline, YearlyEvent } from './timeline.gen.ts'
+import type { Category, Event, Period, Subcategory, Timeline, YearlyEvent } from './timeline.gen.ts'
 
 /** Marker colours for categories that don't set one (mid-tone, distinct, readable as fills on both grounds). */
 const fallbackColors = ['#3b6fb6', '#c4372b', '#2f8a6a', '#d08a1e', '#6b4fa0', '#8a6a1f', '#1f7f8a', '#a3406f']
@@ -10,13 +10,23 @@ export interface CategoryView extends Category {
   color: string
 }
 
+/** A subcategory: what the reader sees and filters (a lane, a toggle, an entry's label). */
+export interface SubcategoryView extends Subcategory {
+  color: string
+  category: CategoryView
+  /** "Core team · JP releases", or just the label when it repeats the category's. */
+  fullLabel: string
+}
+
 export interface PeriodView extends Period {
   span: Span
 }
 
 export interface EventView extends Event {
   span: Span
-  categoryView?: CategoryView
+  subcategoryView?: SubcategoryView
+  /** Every category of the event: its subcategory's, then the listed ones. */
+  categoryViews: CategoryView[]
   periodView?: PeriodView
 }
 
@@ -24,6 +34,10 @@ export interface TimelineView {
   timeline: Timeline
   locale: string
   categories: CategoryView[]
+  /** All subcategories, in the order of their categories. */
+  subcategories: SubcategoryView[]
+  /** Ids of the subcategories hidden until the reader turns them on. */
+  defaultHidden: string[]
   periods: PeriodView[]
   /** Sorted by date (the published file is already sorted). */
   events: EventView[]
@@ -37,56 +51,88 @@ export function timelineView(timeline: Timeline): TimelineView {
     ...category,
     color: category.color ?? fallbackColors[index % fallbackColors.length],
   }))
+  const subcategories = categories.flatMap((category) =>
+    (category.subcategories ?? []).map((subcategory) => ({
+      ...subcategory,
+      color: subcategory.color ?? category.color,
+      category,
+      fullLabel: subcategory.label === category.label ? subcategory.label : `${category.label} · ${subcategory.label}`,
+    })),
+  )
   const periods = (timeline.periods ?? []).map((period) => ({ ...period, span: periodSpan(period) }))
   const events = timeline.events.map((event) => {
     const period = periodOf(event, periods)
+    const subcategoryView = subcategories.find((subcategory) => subcategory.id === event.subcategory)
+    const categoryIds = new Set([subcategoryView?.category.id, ...(event.categories ?? [])])
     return {
       ...event,
       span: eventSpan(event),
-      categoryView: categories.find((category) => category.id === event.category),
+      subcategoryView,
+      categoryViews: categories.filter((category) => categoryIds.has(category.id)),
       periodView: period && periods.find((p) => p.id === period.id),
     }
   })
   const spans = [...events.map((e) => e.span), ...periods.map((p) => p.span)]
   const domain: [number, number] = [Math.min(...spans.map((s) => s.from)), Math.max(...spans.map((s) => s.to))]
-  return { timeline, locale: timeline.locale ?? 'en', categories, periods, events, yearly: timeline.yearly ?? [], domain }
+  const defaultHidden = subcategories.filter((s) => s.hidden).map((s) => s.id)
+  return { timeline, locale: timeline.locale ?? 'en', categories, subcategories, defaultHidden, periods, events, yearly: timeline.yearly ?? [], domain }
 }
 
 export interface Filters {
-  /** Free text, matched against title, description, tags, place and date label. */
+  /** Free text, matched against title, description, tags, place, date label and categories. */
   query: string
-  /** Hidden category ids (`none` hides events without a category). */
+  /** Hidden subcategory ids (`none` hides events without a subcategory). */
   hidden: string[]
 }
+
+/** The lane and filter an event belongs to. */
+export const laneOf = (event: Pick<Event, 'subcategory'>) => event.subcategory ?? 'none'
 
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
 export function matches(event: EventView, { query, hidden }: Filters): boolean {
-  if (hidden.includes(event.category ?? 'none')) return false
+  if (hidden.includes(laneOf(event))) return false
   const words = normalize(query).split(/\s+/).filter(Boolean)
   if (!words.length) return true
   const haystack = normalize(
-    [event.title, event.description, event.dateLabel, event.place?.name, event.categoryView?.label, ...(event.tags ?? [])]
+    [
+      event.title,
+      event.description,
+      event.dateLabel,
+      event.place?.name,
+      event.subcategoryView?.label,
+      ...event.categoryViews.map((c) => c.label),
+      ...(event.tags ?? []),
+    ]
       .filter(Boolean)
       .join(' '),
   )
   return words.every((word) => haystack.includes(word))
 }
 
-/** The filters stored in the URL: `?q=caporetto&hide=politics,command`. */
-export function readFilters(params: URLSearchParams): Filters {
+const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id) => b.includes(id))
+
+/** True when the hidden subcategories are the timeline's default ones. */
+export const isDefaultHidden = (hidden: readonly string[], defaultHidden: readonly string[]) => sameSet(hidden, defaultHidden)
+
+/**
+ * The filters stored in the URL: `?q=caporetto&hide=politics,command`. Without `hide`, the subcategories marked
+ * `hidden` in the file are hidden; `hide=` (empty) shows them all.
+ */
+export function readFilters(params: URLSearchParams, defaultHidden: readonly string[] = []): Filters {
+  const hide = params.get('hide')
   return {
     query: params.get('q') ?? '',
-    hidden: (params.get('hide') ?? '').split(',').filter(Boolean),
+    hidden: hide === null ? [...defaultHidden] : hide.split(',').filter(Boolean),
   }
 }
 
-export function writeFilters(params: URLSearchParams, { query, hidden }: Filters): URLSearchParams {
+export function writeFilters(params: URLSearchParams, { query, hidden }: Filters, defaultHidden: readonly string[] = []): URLSearchParams {
   const next = new URLSearchParams(params)
   if (query) next.set('q', query)
   else next.delete('q')
-  if (hidden.length) next.set('hide', hidden.join(','))
-  else next.delete('hide')
+  if (isDefaultHidden(hidden, defaultHidden)) next.delete('hide')
+  else next.set('hide', hidden.join(','))
   return next
 }
 

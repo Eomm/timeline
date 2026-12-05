@@ -12,7 +12,18 @@ the checks in `src/model/checks.ts`. Run `npm run check:timelines` to see every 
   "tags": ["history", "world war i"],
   "accent": "#3d6b4f",
   "locale": "en-GB",
-  "categories": [{ "id": "battle", "label": "Battles", "color": "#a3402d" }],
+  "categories": [
+    {
+      "id": "army",
+      "label": "Army",
+      "color": "#a3402d",
+      "subcategories": [
+        { "id": "battle", "label": "Battles" },
+        { "id": "command", "label": "Command", "color": "#8a6a1f", "hidden": true }
+      ]
+    },
+    { "id": "turning-point", "label": "Turning points" }
+  ],
   "periods": [{ "id": "caporetto", "title": "The year of Caporetto", "start": "1917", "end": "1917" }],
   "events": [
     {
@@ -20,7 +31,8 @@ the checks in `src/model/checks.ts`. Run `npm run check:timelines` to see every 
       "title": "Battle of Caporetto",
       "start": "1917-10-24",
       "end": "1917-11-19",
-      "category": "battle",
+      "subcategory": "battle",
+      "categories": ["turning-point"],
       "importance": 3,
       "description": "The story of the event.",
       "place": { "name": "Caporetto (Kobarid)", "lat": 46.247, "lng": 13.579 },
@@ -42,7 +54,7 @@ the checks in `src/model/checks.ts`. Run `npm run check:timelines` to see every 
 | `accent` | | The timeline's colour (`#rrggbb`): its spine, period bands and highlights. Pick a mid or dark tone: the spine's lettering switches between gilt and ink to stay readable. |
 | `locale` | | BCP 47 tag of the content (`en-GB`, `it`, `ja`), used to format dates. Default `en`. |
 | `cover` | | `{ src, alt, credit? }`, used in link previews. |
-| `categories` | | `{ id, label, color?, description? }`: filters in the story view, lanes in the axis view. |
+| `categories` | | `{ id, label, color?, description?, subcategories? }`: groups of events, not shown on their own. See [Categories](#categories). |
 | `periods` | | `{ id, title, start, end, color?, description? }`: section openers in the story, bands on the axis and the spine. |
 | `events` | yes | The dated moments, in any order. |
 | `yearly` | | Days that come back every year, shown in the "Every year" calendar. |
@@ -73,7 +85,8 @@ whole precision: a period from `"1916"` to `"1916"` lasts the whole year.
 | `date` | one of | A single moment. |
 | `start` + `end` | one of | A span (both included). |
 | `dateLabel` | | Text shown instead of the date, e.g. a fictional calendar (`"22 BBY"`) or `"Spring 1916"`. The date still places the event on the axis, so for a fictional calendar map its years to numbers (`"-22"`). |
-| `category` | | Id of a category. |
+| `subcategory` | | Id of a subcategory: the filter and lane the event is shown in. The event also belongs to its category. |
+| `categories` | | Ids of other categories the event belongs to (matched by the search). |
 | `period` | | Id of a period. By default an event belongs to the period that contains its start. |
 | `importance` | | `1` minor, `2` normal (default), `3` major. |
 | `description` | | The story. Blank lines start new paragraphs. |
@@ -83,14 +96,31 @@ whole precision: a period from `"1916"` to `"1916"` lasts the whole year.
 | `tags` | | Free keywords, matched by the search. |
 | `order` | | Tie-breaker between events that start at the same time (lower first). |
 
+## Categories
+
+Categories group events but are not shown in the timeline: what the reader sees, filters and finds as lanes in
+the axis view are their **subcategories**.
+
+- A category is `{ id, label, color?, description?, subcategories? }`. Its `color` is the default colour of its
+  subcategories and the colour of its yearly events.
+- A subcategory is `{ id, label, color?, description?, hidden? }`. Its id is unique among all subcategories (a
+  category and a subcategory may share one). `"hidden": true` hides its events until the reader turns it on.
+- An event has at most one `subcategory`, and so belongs to that subcategory's category. `categories` adds
+  others. Events without a subcategory go in an "Other" lane.
+- When a subcategory's label differs from its category's, the site shows both ("Core team · JP releases"). For a
+  category that needs only one lane, give it one subcategory with the same id and label.
+
+In the URL, `?hide=a,b` lists the hidden subcategories. Without `hide` the file's defaults apply, and `?hide=`
+shows them all.
+
 ## Yearly
 
-`{ id, title, date: "--MM-DD", category?, description?, image?, since? }`. `since` is the first occurrence or
+`{ id, title, date: "--MM-DD", category?, description?, image?, since? }`. `category` is the id of a category. `since` is the first occurrence or
 debut (e.g. the year a character first appeared). `--02-29` is allowed.
 
 ## Errors and warnings
 
-Errors fail `npm run check:timelines` and the build: schema violations, duplicate ids, unknown categories or
-periods, impossible dates, spans that end before they start, a file name that isn't a valid slug.
+Errors fail `npm run check:timelines` and the build: schema violations, duplicate ids, unknown categories,
+subcategories or periods, impossible dates, spans that end before they start, a file name that isn't a valid slug.
 Warnings are printed only: an event outside every period, an image with an empty `alt`, an `accent` too light
 (or too mid-grey) for the spine's lettering to reach 4.5:1.

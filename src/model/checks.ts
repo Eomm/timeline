@@ -30,6 +30,15 @@ export function checkTimeline(timeline: Timeline): CheckResult {
     return seen
   }
   unique(categories, 'categories')
+  // Subcategories are the filters and lanes: unique across all categories
+  const subcategoryIds = new Map<string, string>()
+  categories.forEach((category, c) => {
+    const path = `categories[${c}].subcategories`
+    unique(category.subcategories ?? [], path, subcategoryIds)
+    category.subcategories?.forEach(({ id }, s) => {
+      if (id === 'none') error([path, s, 'id'], '"none" is reserved for the lane of events without a subcategory')
+    })
+  })
   unique(periods, 'periods')
   unique(yearly, 'yearly', unique(timeline.events, 'events'))
 
@@ -61,7 +70,10 @@ export function checkTimeline(timeline: Timeline): CheckResult {
   timeline.events.forEach((event, index) => {
     const path = ['events', index]
     const valid = checkSpan(path, event)
-    if (event.category && !categoryIds.has(event.category)) error([...path, 'category'], `unknown category "${event.category}"`)
+    if (event.subcategory && !subcategoryIds.has(event.subcategory)) error([...path, 'subcategory'], `unknown subcategory "${event.subcategory}"`)
+    event.categories?.forEach((id, c) => {
+      if (!categoryIds.has(id)) error([...path, 'categories', c], `unknown category "${id}"`)
+    })
     if (event.period && !periodIds.has(event.period)) error([...path, 'period'], `unknown period "${event.period}"`)
     if (event.image && !event.image.alt) warn([...path, 'image', 'alt'], 'empty alt: describe the image unless it is purely decorative')
     if (valid && !event.period && validPeriods.length) {

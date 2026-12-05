@@ -7,9 +7,12 @@ import type { Timeline } from './timeline.gen.ts'
 
 const base: Timeline = {
   title: 'Test',
-  categories: [{ id: 'battle', label: 'Battles' }],
+  categories: [
+    { id: 'front', label: 'Front', subcategories: [{ id: 'battle', label: 'Battles' }] },
+    { id: 'navy', label: 'Navy' },
+  ],
   periods: [{ id: 'war', title: 'War', start: '1915', end: '1918' }],
-  events: [{ id: 'a', title: 'A', date: '1915-05-24', category: 'battle' }],
+  events: [{ id: 'a', title: 'A', date: '1915-05-24', subcategory: 'battle', categories: ['navy'] }],
 }
 
 const messages = (data: unknown) => {
@@ -48,7 +51,7 @@ describe('checkTimeline', () => {
       ...base,
       events: [
         { id: 'a', title: 'A', date: '1915-02-30' },
-        { id: 'b', title: 'B', start: '1917', end: '1916', category: 'navy' },
+        { id: 'b', title: 'B', start: '1917', end: '1916', subcategory: 'navy', categories: ['front', 'air'] },
         { id: 'a', title: 'C', date: '1916', period: 'peace' },
       ],
       yearly: [{ id: 'b', title: 'D', date: '--02-30' }],
@@ -58,9 +61,28 @@ describe('checkTimeline', () => {
       'yearly[0].id: duplicate id "b" (also used by events[1])',
       'events[0].date: "1915-02-30" does not exist (the month has 28 days)',
       'events[1].end: "1916" is before the start "1917"',
-      'events[1].category: unknown category "navy"',
+      'events[1].subcategory: unknown subcategory "navy"',
+      'events[1].categories[1]: unknown category "air"',
       'events[2].period: unknown period "peace"',
       'yearly[0].date: "--02-30" does not exist',
+    ])
+  })
+  it('reports duplicate and reserved subcategory ids', () => {
+    const result = messages({
+      ...base,
+      categories: [
+        { id: 'front', label: 'Front', subcategories: [{ id: 'battle', label: 'Battles' }, { id: 'none', label: 'None' }] },
+        { id: 'navy', label: 'Navy', subcategories: [{ id: 'battle', label: 'Sea battles' }] },
+      ],
+    })
+    assert.deepEqual(result, [
+      'categories[0].subcategories[1].id: "none" is reserved for the lane of events without a subcategory',
+      'categories[1].subcategories[0].id: duplicate id "battle" (also used by categories[0].subcategories[0])',
+    ])
+  })
+  it('rejects the old single category on events', () => {
+    assert.deepEqual(messages({ ...base, events: [{ id: 'a', title: 'A', date: '1915', category: 'front' }] }), [
+      'events[0]: unknown property "category" (custom data must start with "x-")',
     ])
   })
   it('warns about events outside every period', () => {

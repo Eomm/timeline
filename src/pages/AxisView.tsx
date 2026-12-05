@@ -4,7 +4,7 @@ import EventEntry from '../components/EventEntry.tsx'
 import { spineInk } from '../lib/color.ts'
 import { useTimeline } from '../lib/timeline-context.ts'
 import { ticks } from '../model/ticks.ts'
-import { eventDate, type EventView } from '../model/view.ts'
+import { eventDate, laneOf, type EventView } from '../model/view.ts'
 
 type Window = [number, number]
 
@@ -67,7 +67,7 @@ function placeLane(events: EventView[], scale: (v: number) => number, width: num
   return { items, rows: Math.max(rowEnds.length, 1) }
 }
 
-/** The timeline drawn to scale: lanes per category, period bands, zoom and pan. */
+/** The timeline drawn to scale: lanes per subcategory, period bands, zoom and pan. */
 export default function AxisView() {
   const { view, shown, selectedId, select, eventHref, setWindow, railRef } = useTimeline()
   const plot = useRef<HTMLDivElement>(null)
@@ -216,10 +216,10 @@ export default function AxisView() {
   const scale = (value: number) => ((value - a) / (b - a)) * width
   const tickList = width ? ticks(a, b, width, view.locale) : []
   const lanes = [
-    ...view.categories.map((c) => ({ id: c.id, label: c.label, color: c.color })),
+    ...view.subcategories.map((s) => ({ id: s.id, label: s.fullLabel, color: s.color })),
     { id: 'none', label: 'Other', color: 'var(--ink-soft)' },
   ]
-    .map((lane) => ({ ...lane, events: shown.filter((e) => (e.category ?? 'none') === lane.id) }))
+    .map((lane) => ({ ...lane, events: shown.filter((e) => laneOf(e) === lane.id) }))
     .filter((lane) => lane.events.length)
     .map((lane) => ({ ...lane, ...placeLane(lane.events, scale, width) }))
   const selected = shown.find((e) => e.id === selectedId)

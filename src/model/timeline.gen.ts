@@ -59,7 +59,7 @@ export interface Timeline {
    */
   locale?: string
   /**
-   * Kinds of events. They become filters in the story view and lanes in the axis view.
+   * Groups of events, not shown in the timeline. Their subcategories are the filters in the story view and the lanes in the axis view.
    */
   categories?: Category[]
   /**
@@ -83,7 +83,29 @@ export interface Timeline {
 }
 export interface Category {
   /**
-   * Referenced by an event's `category`.
+   * Referenced by an event's `categories` and a yearly event's `category`.
+   */
+  id: Id
+  /**
+   * Name of the category, matched by the search.
+   */
+  label: string
+  /**
+   * Colour of the yearly events in this category, and of its subcategories that don't set one.
+   */
+  color?: Color
+  /**
+   * What belongs to this category.
+   */
+  description?: Text
+  /**
+   * The visible parts of the category: each one is a filter in the story view and a lane in the axis view.
+   */
+  subcategories?: Subcategory[]
+}
+export interface Subcategory {
+  /**
+   * Unique among all subcategories; referenced by an event's `subcategory`.
    */
   id: Id
   /**
@@ -91,13 +113,17 @@ export interface Category {
    */
   label: string
   /**
-   * Colour of the category's markers.
+   * Colour of the subcategory's markers (default: the category's).
    */
   color?: Color
   /**
-   * What belongs to this category.
+   * What belongs to this subcategory.
    */
   description?: Text
+  /**
+   * Hide its events until the reader turns it on (default false).
+   */
+  hidden?: boolean
 }
 export interface Period {
   /**
@@ -151,9 +177,13 @@ export interface Event {
    */
   dateLabel?: string
   /**
-   * Id of one of the timeline's categories.
+   * Id of one of the timeline's subcategories: where the event is shown. The event also belongs to its category.
    */
-  category?: Id
+  subcategory?: Id
+  /**
+   * Ids of other categories the event belongs to (the subcategory's one is implied).
+   */
+  categories?: Id[]
   /**
    * Id of one of the timeline's periods; by default the event belongs to the period that contains its date.
    */
