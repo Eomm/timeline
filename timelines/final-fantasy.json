@@ -163,7 +163,7 @@
       "title": "Final Fantasy IX released in Japan",
       "date": "2000-07-07",
       "category": "ito",
-      "description": "The last game on the original PlayStation, directed by Hiroyuki Ito, returns to a medieval fantasy world full of references to the earlier games.",
+      "description": "The last game on the original PlayStation, directed by Hiroyuki Ito, returns to a medieval fantasy world full of references to the earlier games. Hironobu Sakaguchi produced it and wrote its original story.",
       "links": [{ "label": "Final Fantasy IX on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX" }]
     },
     {
@@ -218,7 +218,7 @@
       "date": "2002-05-16",
       "category": "others",
       "importance": 3,
-      "description": "The first online game in the series: a massively multiplayer role-playing game directed by Koichi Ishii. It launched on PlayStation 2; the Windows version followed in Japan on 7 November 2002, with players from both platforms sharing the same servers.",
+      "description": "The first online game in the series: a massively multiplayer role-playing game directed by Koichi Ishii. It launched on PlayStation 2.",
       "links": [{ "label": "Final Fantasy XI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XI" }]
     },
     {
@@ -248,14 +248,6 @@
       "order": 2,
       "description": "Released together with the first game in Final Fantasy Origins for PlayStation.",
       "links": [{ "label": "Final Fantasy Origins on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Origins" }]
-    },
-    {
-      "id": "ff11-europe",
-      "title": "Final Fantasy XI released in Europe",
-      "date": "2004-09-17",
-      "category": "others",
-      "description": "Released in Europe for Windows only.",
-      "links": [{ "label": "Final Fantasy XI on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XI" }]
     },
     {
       "id": "ff12-japan",
