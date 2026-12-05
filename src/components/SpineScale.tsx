@@ -1,4 +1,5 @@
-// The ticks stamped along a spine: periods as alternating bands, events at their real position in time.
+// The ticks stamped along a spine: periods as alternating bands (overlapping ones side by side, one strip per
+// row of the stack), events at their real position in time.
 // Purely visual (aria-hidden): the same information is in the page as text.
 
 export interface ScaleMark {
@@ -10,6 +11,9 @@ export interface ScaleMark {
 export interface ScaleBand {
   from: number
   to: number
+  /** Row of the stack: each row takes an equal strip across the spine. */
+  row: number
+  alternate: boolean
 }
 
 interface Props {
@@ -26,6 +30,7 @@ const reach = { 1: 38, 2: 64, 3: 100 } as Record<number, number>
 export default function SpineScale({ domain: [start, end], marks, periods, orientation, className }: Props) {
   const position = (value: number) => ((value - start) / (end - start || 1)) * LENGTH
   const vertical = orientation === 'vertical'
+  const rows = Math.max(1, ...periods.map((band) => band.row + 1))
   // along = position on the time axis, across = 0..100 across the spine
   const rect = (along: number, size: number, across: number, depth: number) =>
     vertical ? { x: across, y: along, width: depth, height: size } : { x: along, y: across, width: size, height: depth }
@@ -41,8 +46,8 @@ export default function SpineScale({ domain: [start, end], marks, periods, orien
         <rect
           key={`p${index}`}
           className="scale-band"
-          data-alternate={index % 2 === 1 || undefined}
-          {...rect(position(band.from), position(band.to) - position(band.from), 0, 100)}
+          data-alternate={band.alternate || undefined}
+          {...rect(position(band.from), position(band.to) - position(band.from), (band.row * 100) / rows, 100 / rows)}
         />
       ))}
       {marks.map((mark, index) => {

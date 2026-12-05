@@ -20,7 +20,7 @@ export function eventSpan(event: Pick<Event, 'date' | 'start' | 'end'>): Span {
   return { start, end, from: toValue(start, 'start'), to: toValue(end, 'end'), isRange: !event.date }
 }
 
-export function periodSpan(period: Period): Span {
+export function periodSpan(period: Pick<Period, 'start' | 'end'>): Span {
   return eventSpan({ start: period.start, end: period.end })
 }
 
@@ -33,14 +33,59 @@ export function compareEvents(a: Event, b: Event): number {
 
 export const sortEvents = <T extends Event>(events: readonly T[]): T[] => [...events].sort(compareEvents)
 
-/** The period an event belongs to: the explicit one, else the first period containing its start. */
-export function periodOf(event: Event, periods: readonly Period[] = []): Period | undefined {
-  if (event.period) return periods.find((period) => period.id === event.period)
-  const { from } = eventSpan(event)
-  return periods.find((period) => {
+/**
+ * Periods may overlap (console generations and publishers, campaigns and seasons): they are stacked in rows.
+ * In the order of the file, each period takes the first row where it overlaps no other: list the main periods first.
+ * Returns the row of each period.
+ */
+export function stackPeriods(periods: readonly Pick<Period, 'start' | 'end'>[]): number[] {
+  const rows: Span[][] = []
+  return periods.map((period) => {
     const span = periodSpan(period)
-    return from >= span.from && from < span.to
+    let row = rows.findIndex((taken) => taken.every((other) => span.to <= other.from || span.from >= other.to))
+    if (row === -1) row = rows.push([]) - 1
+    rows[row].push(span)
+    return row
   })
+}
+
+export interface PeriodBand {
+  span: Span
+  /** Row of the stack (0 = the main periods). */
+  row: number
+  /** Every other band of a row, in time order, is drawn in the lighter tone. */
+  alternate: boolean
+}
+
+/** Where each period is drawn: its span, its row, its tone. */
+export function periodBands(periods: readonly Pick<Period, 'start' | 'end'>[]): PeriodBand[] {
+  const rows = stackPeriods(periods)
+  const spans = periods.map(periodSpan)
+  return spans.map((span, index) => ({
+    span,
+    row: rows[index],
+    alternate: spans.filter((other, i) => rows[i] === rows[index] && other.from < span.from).length % 2 === 1,
+  }))
+}
+
+const contains = (period: Pick<Period, 'start' | 'end'>, value: number) => {
+  const span = periodSpan(period)
+  return value >= span.from && value < span.to
+}
+
+/**
+ * The periods an event belongs to, at most one per row, in row order: in each row the explicit `period` if it is
+ * there, else the period containing the event's start.
+ */
+export function periodsOf<P extends Period>(event: Event, periods: readonly P[] = [], rows = stackPeriods(periods)): P[] {
+  const { from } = eventSpan(event)
+  const explicit = event.period ? periods.findIndex((period) => period.id === event.period) : -1
+  const result: P[] = []
+  for (let row = 0; row <= Math.max(-1, ...rows); row++) {
+    const index = explicit !== -1 && rows[explicit] === row ? explicit : periods.findIndex((period, i) => rows[i] === row && contains(period, from))
+    if (index !== -1) result.push(periods[index])
+  }
+  return result
 }
 
 /** From the earliest start to the latest end among events and periods. */

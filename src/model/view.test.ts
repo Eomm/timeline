@@ -76,3 +76,73 @@ describe('filters in the URL', () => {
     }
   })
 })
+
+describe('stacked periods', () => {
+  const view = timelineView({
+    title: 'Stacked',
+    periods: [
+      { id: 'famicom', title: 'Famicom', start: '1987', end: '1990' },
+      { id: 'snes', title: 'Super Famicom', start: '1991', end: '1996' },
+      { id: 'square', title: 'Square', start: '1987', end: '2003-03' },
+      { id: 'ps1', title: 'PlayStation', start: '1997', end: '2000' },
+      { id: 'ps2', title: 'PlayStation 2', start: '2001', end: '2010' },
+      { id: 'square-enix', title: 'Square Enix', start: '2003-04', end: '2010' },
+      { id: 'late', title: 'Late', start: '1999', end: '2005' },
+    ],
+    events: [
+      { id: 'ff1', title: 'FF1', date: '1987-12' },
+      { id: 'ff6', title: 'FF6', date: '1994', period: 'late' },
+      { id: 'ff7', title: 'FF7', date: '1997' },
+      { id: 'ff11', title: 'FF11', date: '2002' },
+    ],
+  })
+  const periodsOf = (id: string) => view.events.find((e) => e.id === id)!.periodViews.map((p) => p.id)
+
+  it('puts each period in the first row where it overlaps no other, in the order of the file', () => {
+    assert.deepEqual(
+      view.periods.map((p) => [p.id, p.row]),
+      [
+        ['famicom', 0],
+        ['snes', 0],
+        ['square', 1],
+        ['ps1', 0],
+        ['ps2', 0],
+        ['square-enix', 1],
+        ['late', 2],
+      ],
+    )
+    assert.equal(view.periodRows, 3)
+  })
+  it('alternates the tones along each row, in time order', () => {
+    assert.deepEqual(
+      view.periods.map((p) => [p.id, p.alternate]),
+      [
+        ['famicom', false],
+        ['snes', true],
+        ['square', false],
+        ['ps1', false],
+        ['ps2', true],
+        ['square-enix', true],
+        ['late', false],
+      ],
+    )
+  })
+  it('lets a later period fill a gap in an upper row', () => {
+    const rows = timelineView({
+      title: 'Gap',
+      periods: [
+        { id: 'a', title: 'A', start: '1990', end: '1991' },
+        { id: 'long', title: 'Long', start: '1990', end: '1999' },
+        { id: 'b', title: 'B', start: '1995', end: '1999' },
+      ],
+      events: [{ id: 'e', title: 'E', date: '1990' }],
+    }).periods.map((p) => p.row)
+    assert.deepEqual(rows, [0, 1, 0])
+  })
+  it('gives each event one period per row, the explicit one winning in its row', () => {
+    assert.deepEqual(periodsOf('ff1'), ['famicom', 'square'])
+    assert.deepEqual(periodsOf('ff6'), ['snes', 'square', 'late'])
+    assert.deepEqual(periodsOf('ff7'), ['ps1', 'square'])
+    assert.deepEqual(periodsOf('ff11'), ['ps2', 'square', 'late'])
+  })
+})

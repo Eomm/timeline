@@ -55,7 +55,7 @@ the checks in `src/model/checks.ts`. Run `npm run check:timelines` to see every 
 | `locale` | | BCP 47 tag of the content (`en-GB`, `it`, `ja`), used to format dates. Default `en`. |
 | `cover` | | `{ src, alt, credit? }`, used in link previews. |
 | `categories` | | `{ id, label, color?, description?, subcategories? }`: groups of events, not shown on their own. See [Categories](#categories). |
-| `periods` | | `{ id, title, start, end, color?, description? }`: section openers in the story, bands on the axis and the spine. |
+| `periods` | | `{ id, title, start, end, color?, description? }`: section openers in the story, bands on the axis and the spine. They may overlap: see [Periods](#periods). |
 | `events` | yes | The dated moments, in any order. |
 | `yearly` | | Days that come back every year, shown in the "Every year" calendar. |
 
@@ -87,7 +87,7 @@ whole precision: a period from `"1916"` to `"1916"` lasts the whole year.
 | `dateLabel` | | Text shown instead of the date, e.g. a fictional calendar (`"22 BBY"`) or `"Spring 1916"`. The date still places the event on the axis, so for a fictional calendar map its years to numbers (`"-22"`). |
 | `subcategory` | | Id of a subcategory: the filter and lane the event is shown in. The event also belongs to its category. |
 | `categories` | | Ids of other categories the event belongs to (matched by the search). |
-| `period` | | Id of a period. By default an event belongs to the period that contains its start. |
+| `period` | | Id of a period. By default an event belongs to the period that contains its start (one per row when periods overlap); the given one replaces the default of its row. |
 | `importance` | | `1` minor, `2` normal (default), `3` major. |
 | `description` | | The story. Blank lines start new paragraphs. |
 | `image` | | `{ src, alt, credit? }`. `src` is an https URL or a path inside `public/`. |
@@ -112,6 +112,28 @@ the axis view are their **subcategories**.
 
 In the URL, `?hide=a,b` lists the hidden subcategories. Without `hide` the file's defaults apply, and `?hide=`
 shows them all.
+
+## Periods
+
+Periods are named spans of time: an opener in the story, a band on the axis and on the spine. They may overlap,
+for example a game series' console generations and its publishers:
+
+```json
+"periods": [
+  { "id": "famicom", "title": "Famicom", "start": "1987", "end": "1990" },
+  { "id": "super-famicom", "title": "Super Famicom", "start": "1991", "end": "1996" },
+  { "id": "square", "title": "Square", "start": "1987", "end": "2003-03" },
+  { "id": "square-enix", "title": "Square Enix", "start": "2003-04", "end": "2027" }
+]
+```
+
+- Overlapping periods are stacked in rows of bands. In the order of the list, each period takes the first row
+  where it overlaps no other: list the main periods first (here the consoles, then the publishers). A period
+  that fits in a gap of an upper row goes there, so keep each row free of gaps.
+- An event belongs to one period per row: the one containing its start, or the one named by its `period` in that
+  period's row.
+- In the story, a new section starts whenever one of an event's periods changes, opened by the periods that
+  begin there. Periods of the second row and below get a lighter opener.
 
 ## Yearly
 

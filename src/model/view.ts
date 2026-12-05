@@ -1,6 +1,6 @@
 // What the pages need from a timeline, computed once: spans, categories with colours, periods, the domain.
 import { formatPoint, formatRange } from './time.ts'
-import { eventSpan, periodOf, periodSpan, type Span } from './timeline.ts'
+import { eventSpan, periodBands, periodsOf, type PeriodBand, type Span } from './timeline.ts'
 import type { Category, Event, Period, Subcategory, Timeline, YearlyEvent } from './timeline.gen.ts'
 
 /** Marker colours for categories that don't set one (mid-tone, distinct, readable as fills on both grounds). */
@@ -18,16 +18,16 @@ export interface SubcategoryView extends Subcategory {
   fullLabel: string
 }
 
-export interface PeriodView extends Period {
-  span: Span
-}
+/** A period with its band: overlapping periods sit in different rows. */
+export interface PeriodView extends Period, PeriodBand {}
 
 export interface EventView extends Event {
   span: Span
   subcategoryView?: SubcategoryView
   /** Every category of the event: its subcategory's, then the listed ones. */
   categoryViews: CategoryView[]
-  periodView?: PeriodView
+  /** The periods the event falls in, at most one per row, in row order. */
+  periodViews: PeriodView[]
 }
 
 export interface TimelineView {
@@ -39,6 +39,8 @@ export interface TimelineView {
   /** Ids of the subcategories hidden until the reader turns them on. */
   defaultHidden: string[]
   periods: PeriodView[]
+  /** How many rows the periods are stacked in (0 without periods). */
+  periodRows: number
   /** Sorted by date (the published file is already sorted). */
   events: EventView[]
   yearly: YearlyEvent[]
@@ -59,9 +61,11 @@ export function timelineView(timeline: Timeline): TimelineView {
       fullLabel: subcategory.label === category.label ? subcategory.label : `${category.label} · ${subcategory.label}`,
     })),
   )
-  const periods = (timeline.periods ?? []).map((period) => ({ ...period, span: periodSpan(period) }))
+  const bands = periodBands(timeline.periods ?? [])
+  const periods = (timeline.periods ?? []).map((period, index) => ({ ...period, ...bands[index] }))
+  const rows = periods.map((p) => p.row)
+  const periodRows = Math.max(0, ...rows.map((row) => row + 1))
   const events = timeline.events.map((event) => {
-    const period = periodOf(event, periods)
     const subcategoryView = subcategories.find((subcategory) => subcategory.id === event.subcategory)
     const categoryIds = new Set([subcategoryView?.category.id, ...(event.categories ?? [])])
     return {
@@ -69,13 +73,13 @@ export function timelineView(timeline: Timeline): TimelineView {
       span: eventSpan(event),
       subcategoryView,
       categoryViews: categories.filter((category) => categoryIds.has(category.id)),
-      periodView: period && periods.find((p) => p.id === period.id),
+      periodViews: periodsOf(event, periods, rows),
     }
   })
   const spans = [...events.map((e) => e.span), ...periods.map((p) => p.span)]
   const domain: [number, number] = [Math.min(...spans.map((s) => s.from)), Math.max(...spans.map((s) => s.to))]
   const defaultHidden = subcategories.filter((s) => s.hidden).map((s) => s.id)
-  return { timeline, locale: timeline.locale ?? 'en', categories, subcategories, defaultHidden, periods, events, yearly: timeline.yearly ?? [], domain }
+  return { timeline, locale: timeline.locale ?? 'en', categories, subcategories, defaultHidden, periods, periodRows, events, yearly: timeline.yearly ?? [], domain }
 }
 
 export interface Filters {

@@ -51,60 +51,67 @@
   ],
   "periods": [
     {
-      "id": "famicom-square",
-      "title": "Famicom · Square",
+      "id": "famicom",
+      "title": "Famicom",
       "start": "1987",
       "end": "1990",
       "description": "Three games for Nintendo's 8-bit console, released only in Japan at first, all directed by the series' creator Hironobu Sakaguchi."
     },
     {
-      "id": "super-famicom-square",
-      "title": "Super Famicom · Square",
+      "id": "super-famicom",
+      "title": "Super Famicom",
       "start": "1991",
       "end": "1996",
       "description": "Three games on the 16-bit console, with richer sprites, music and storytelling. Sakaguchi directs IV and V, then hands VI to Kitase and Ito and becomes producer."
     },
     {
-      "id": "playstation-square",
-      "title": "PlayStation · Square",
+      "id": "playstation",
+      "title": "PlayStation",
       "start": "1997",
       "end": "2000",
       "description": "Square leaves Nintendo for Sony's CD-based console, moves to 3D, and the series finally reaches Europe. Sakaguchi produces VII, is executive producer of VIII, and writes and produces IX."
     },
     {
-      "id": "ps2-square",
-      "title": "PlayStation 2 · Square",
+      "id": "playstation-2",
+      "title": "PlayStation 2",
       "start": "2001",
-      "end": "2003-03",
-      "description": "Voice acting, the first online game in the series, and the 16-bit games arriving in Europe on PlayStation. After the failure of the film The Spirits Within, Sakaguchi resigns his position in 2001; he officially leaves Square in 2003."
-    },
-    {
-      "id": "ps2-square-enix",
-      "title": "PlayStation 2 · Square Enix",
-      "start": "2003-04",
       "end": "2008",
-      "description": "Square merges with its rival Enix on 1 April 2003. The new Square Enix closes the PlayStation 2 era with XII."
+      "description": "Voice acting, the first online game in the series, and the 16-bit games arriving in Europe on PlayStation. XII closes the generation."
     },
     {
-      "id": "ps3-pc-square-enix",
-      "title": "PlayStation 3 & PC · Square Enix",
+      "id": "ps3-pc",
+      "title": "PlayStation 3 & PC",
       "start": "2009",
       "end": "2015",
       "description": "High definition, a second online game, and its rebirth after a failed launch."
     },
     {
-      "id": "ps4-square-enix",
-      "title": "PlayStation 4 · Square Enix",
+      "id": "ps4",
+      "title": "PlayStation 4",
       "start": "2016",
       "end": "2020-10",
       "description": "An open world built on a project announced a decade earlier, and the return of Final Fantasy VII as a remake."
     },
     {
-      "id": "ps5-square-enix",
-      "title": "PlayStation 5 · Square Enix",
+      "id": "ps5",
+      "title": "PlayStation 5",
       "start": "2020-11",
       "end": "2027",
       "description": "The series turns to real-time action combat, and the Final Fantasy VII remake trilogy continues towards its end, on more platforms than PlayStation alone."
+    },
+    {
+      "id": "square",
+      "title": "Square",
+      "start": "1987",
+      "end": "2003-03",
+      "description": "Publisher of the series until 2003, known as Squaresoft in North America. Hironobu Sakaguchi, the series' creator, directs the first five games, then produces. After the failure of the film The Spirits Within, Sakaguchi resigns his position in 2001; he officially leaves Square in 2003."
+    },
+    {
+      "id": "square-enix",
+      "title": "Square Enix",
+      "start": "2003-04",
+      "end": "2027",
+      "description": "Square merges with its rival Enix, the publisher of Dragon Quest, on 1 April 2003."
     }
   ],
   "events": [

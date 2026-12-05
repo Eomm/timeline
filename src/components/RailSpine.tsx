@@ -29,7 +29,7 @@ export default function RailSpine({ slug, volume, view, shown, window, railRef }
   const [start, end] = view.domain
   const position = (value: number) => `${(((value - start) / (end - start)) * 100).toFixed(3)}%`
   const marks = shown.map((e) => ({ from: e.span.from, to: e.span.to, importance: e.importance ?? 2 }))
-  const periods = view.periods.map((p) => p.span)
+  const periods = view.periods.map((p) => ({ from: p.span.from, to: p.span.to, row: p.row, alternate: p.alternate }))
   const years = yearSpan(fromValue(start, 'year'), fromValue(end - 1e-6, 'year'), view.locale)
   const style = { '--cloth': cloth, '--lettering': spineInk(cloth), viewTransitionName: `spine-${slug}` } as CSSProperties
 
@@ -63,7 +63,17 @@ export default function RailSpine({ slug, volume, view, shown, window, railRef }
         {view.periods.length > 0 && (
           <ol className="rail-periods" aria-label="Periods">
             {view.periods.map((period) => (
-              <li key={period.id} style={{ '--from': position(period.span.from), '--to': position(period.span.to) } as CSSProperties}>
+              <li
+                key={period.id}
+                style={
+                  {
+                    '--from': position(period.span.from),
+                    '--to': position(period.span.to),
+                    '--row': period.row,
+                    '--rows': view.periodRows,
+                  } as CSSProperties
+                }
+              >
                 <button type="button" onClick={() => railRef.current?.period(period.id)} title={period.title}>
                   <span className="visually-hidden">Go to {period.title}</span>
                 </button>

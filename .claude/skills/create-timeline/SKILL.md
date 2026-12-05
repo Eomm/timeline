@@ -52,6 +52,10 @@ Wikipedia, publisher pages), and put the best source in the event's `links`.
 - **Periods (3 to 7)**: named phases that together cover the whole timeline without gaps (eras, campaigns,
   console generations, seasons). Every event should fall inside one, otherwise the check warns. A period's
   `end` is included: `"1916"` to `"1916"` is the whole year.
+  - Periods may overlap when the story has two independent rhythms (console generations and publishers, a war's
+    years and its commanders). They are stacked in rows in the order of the array: list the main sequence first,
+    then the second one. Keep each row free of gaps, or a later period slips into the hole. Use a second row
+    only when it adds meaning: one row is easier to read.
 - **Events (about 8 to 40)**: one per moment that matters.
   - `importance: 3` is for the few turning points (about 1 in 6 events). They render as big headlines.
   - `importance: 1` is for minor beats. The default is 2.

@@ -63,7 +63,7 @@ export interface Timeline {
    */
   categories?: Category[]
   /**
-   * Named spans of time (eras, phases, seasons): section headers in the story view, bands in the axis view.
+   * Named spans of time (eras, phases, seasons): section headers in the story view, bands in the axis view. Periods may overlap (console generations and publishers): in the order of this list, each one takes the first row of bands where it overlaps no other, so list the main periods first.
    */
   periods?: Period[]
   /**
@@ -185,7 +185,7 @@ export interface Event {
    */
   categories?: Id[]
   /**
-   * Id of one of the timeline's periods; by default the event belongs to the period that contains its date.
+   * Id of one of the timeline's periods; by default the event belongs to the period that contains its date (one per row when periods overlap). The given period replaces the default one of its row.
    */
   period?: Id
   /**

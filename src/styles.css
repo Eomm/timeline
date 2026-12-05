@@ -640,9 +640,11 @@ ul {
   display: none;
 }
 
+/* overlapping periods: one strip per row of the stack, side by side across the spine */
 .rail-periods li {
   position: absolute;
-  inset-inline: 0;
+  left: calc(100% * var(--row, 0) / var(--rows, 1));
+  width: calc(100% / var(--rows, 1));
   top: var(--from);
   height: calc(var(--to) - var(--from));
 }
@@ -849,8 +851,22 @@ ul {
   scroll-margin-top: 9rem;
 }
 
-.story-section:first-child .opener {
+.story-section:first-child .opener:first-child {
   margin-top: 0;
+}
+
+/* several periods opening together (overlapping periods): the first sets the break, the others follow close */
+.opener + .opener {
+  margin-top: var(--space-4);
+}
+
+/* a period of a secondary row of the stack (a publisher over console generations): a lighter opener */
+.opener[data-secondary] {
+  border-top-width: 2px;
+
+  .opener-title {
+    font-size: var(--step-2);
+  }
 }
 
 .opener-title {
@@ -1147,16 +1163,19 @@ ul {
   }
 }
 
+/* overlapping periods are stacked in rows, the main ones on top */
 .axis-periods {
+  --period-row: 2.25rem;
   position: relative;
-  height: 2.25rem;
+  height: calc(var(--period-row) * var(--rows, 1));
   margin-bottom: var(--space-2);
 }
 
 .axis-period {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: calc(var(--period-row) * var(--row, 0));
+  height: var(--period-row);
+  border-block-end: 2px solid var(--ground);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -1484,12 +1503,10 @@ ul {
   }
 
   .rail-periods li {
-    inset-inline: auto;
-    inset-block: 0;
-    top: 0;
+    top: calc(100% * var(--row, 0) / var(--rows, 1));
+    height: calc(100% / var(--rows, 1));
     left: var(--from);
     width: calc(var(--to) - var(--from));
-    height: auto;
   }
 
   .rail-window {

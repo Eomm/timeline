@@ -8,17 +8,35 @@ import type { EventView, PeriodView } from '../model/view.ts'
 
 interface Section {
   key: string
-  period?: PeriodView
+  /** The periods of its events, one per row of the stack. */
+  periods: PeriodView[]
+  /** The periods that open here (their first section), broader first. */
+  openers: PeriodView[]
   events: EventView[]
 }
 
-/** Consecutive events of the same period form a section, opened by the period's title. */
+const periodKey = (periods: PeriodView[]) => periods.map((p) => p.id).join('+') || 'none'
+
+/**
+ * Consecutive events in the same periods form a section. Periods may overlap (a console generation inside a
+ * publisher's years): a section starts whenever one of them changes, and opens with the titles of the periods
+ * that begin there.
+ */
 function sections(events: EventView[]): Section[] {
   const result: Section[] = []
+  const opened = new Set<string>()
   for (const event of events) {
     const last = result.at(-1)
-    if (last && last.period?.id === event.periodView?.id) last.events.push(event)
-    else result.push({ key: `${event.periodView?.id ?? 'none'}-${event.id}`, period: event.periodView, events: [event] })
+    const key = periodKey(event.periodViews)
+    if (last && periodKey(last.periods) === key) {
+      last.events.push(event)
+      continue
+    }
+    const openers = event.periodViews
+      .filter((period) => !opened.has(period.id))
+      .sort((a, b) => a.span.from - b.span.from || b.span.to - a.span.to || a.row - b.row)
+    openers.forEach((period) => opened.add(period.id))
+    result.push({ key: `${key}-${event.id}`, periods: event.periodViews, openers, events: [event] })
   }
   return result
 }
@@ -103,17 +121,17 @@ export default function StoryView() {
           </button>
         </div>
       ) : (
-        groups.map(({ key, period, events }, index) => (
-          <section key={key} className="story-section" aria-labelledby={period ? `period-${period.id}` : undefined}>
-            {period && groups.findIndex((g) => g.period?.id === period.id) === index && (
-              <header className="opener">
+        groups.map(({ key, openers, events }) => (
+          <section key={key} className="story-section" aria-labelledby={openers.map((p) => `period-${p.id}`).join(' ') || undefined}>
+            {openers.map((period) => (
+              <header key={period.id} className="opener" data-secondary={period.row > 0 || undefined}>
                 <h2 id={`period-${period.id}`} className="opener-title" tabIndex={-1}>
                   {period.title}
                 </h2>
                 <p className="opener-range">{formatRange(period.span.start, period.span.end, view.locale)}</p>
                 <Paragraphs className="opener-text" text={period.description} />
               </header>
-            )}
+            ))}
             <ol className="track-list">
               {events.map((event) => (
                 <li key={event.id}>

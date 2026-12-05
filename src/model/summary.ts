@@ -1,6 +1,6 @@
 // The index entry of a timeline (data/index.json): enough to list it and draw its miniature.
 import type { Point } from './time.ts'
-import { eventSpan, periodSpan, sortEvents, timelineSpan } from './timeline.ts'
+import { eventSpan, periodBands, sortEvents, timelineSpan } from './timeline.ts'
 import type { Image, Timeline } from './timeline.gen.ts'
 
 export interface TimelineSummary {
@@ -17,8 +17,8 @@ export interface TimelineSummary {
   end: Point
   eventCount: number
   yearlyCount: number
-  /** Axis values of the periods, for the miniature. */
-  periods: { title: string; from: number; to: number }[]
+  /** Axis values, stack row and tone of the periods, for the miniature. */
+  periods: { title: string; from: number; to: number; row: number; alternate: boolean }[]
   /** Axis values and importance of the events, for the miniature. */
   marks: { from: number; to: number; importance: number }[]
 }
@@ -37,10 +37,13 @@ export function summarize(slug: string, timeline: Timeline): Omit<TimelineSummar
     end,
     eventCount: timeline.events.length,
     yearlyCount: timeline.yearly?.length ?? 0,
-    periods: (timeline.periods ?? []).map((period) => {
-      const span = periodSpan(period)
-      return { title: period.title, from: span.from, to: span.to }
-    }),
+    periods: periodBands(timeline.periods ?? []).map(({ span, row, alternate }, index) => ({
+      title: timeline.periods![index].title,
+      from: span.from,
+      to: span.to,
+      row,
+      alternate,
+    })),
     marks: sortEvents(timeline.events).map((event) => {
       const span = eventSpan(event)
       return { from: span.from, to: span.to, importance: event.importance ?? 2 }

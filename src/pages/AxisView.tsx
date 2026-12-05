@@ -280,8 +280,8 @@ export default function AxisView() {
           ))}
         </div>
         {view.periods.length > 0 && (
-          <ol className="axis-periods" aria-label="Periods">
-            {view.periods.map((period, index) => {
+          <ol className="axis-periods" aria-label="Periods" style={{ '--rows': view.periodRows } as CSSProperties}>
+            {view.periods.map((period) => {
               const x0 = Math.max(scale(period.span.from), 0)
               const x1 = Math.min(scale(period.span.to), width)
               if (x1 <= 0 || x0 >= width) return null
@@ -289,8 +289,8 @@ export default function AxisView() {
                 <li
                   key={period.id}
                   className="axis-period"
-                  data-alternate={index % 2 === 1 || undefined}
-                  style={{ left: x0, width: x1 - x0, ...(period.color ? { '--band': period.color, '--band-ink': spineInk(period.color) } : {}) } as CSSProperties}
+                  data-alternate={period.alternate || undefined}
+                  style={{ left: x0, width: x1 - x0, '--row': period.row, ...(period.color ? { '--band': period.color, '--band-ink': spineInk(period.color) } : {}) } as CSSProperties}
                 >
                   <span>{period.title}</span>
                 </li>
