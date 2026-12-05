@@ -110,7 +110,7 @@
   "events": [
     {
       "id": "ff1-japan",
-      "title": "Final Fantasy released in Japan",
+      "title": "Final Fantasy",
       "date": "1987-12-18",
       "subcategory": "core-jp",
       "importance": 3,
@@ -120,7 +120,7 @@
     },
     {
       "id": "ff2-japan",
-      "title": "Final Fantasy II released in Japan",
+      "title": "Final Fantasy II",
       "date": "1988-12-17",
       "subcategory": "core-jp",
       "description": "A rebellion against an empire, told with named characters, and the first appearances of the chocobo and of a character called Cid. Characters grow by using their skills instead of by gaining experience.",
@@ -129,7 +129,7 @@
     },
     {
       "id": "ff3-japan",
-      "title": "Final Fantasy III released in Japan",
+      "title": "Final Fantasy III",
       "date": "1990-04-27",
       "subcategory": "core-jp",
       "description": "The last game on the Famicom introduces the job system, letting the party change classes at will, and the moogles.",
@@ -138,7 +138,7 @@
     },
     {
       "id": "ff4-japan",
-      "title": "Final Fantasy IV released in Japan",
+      "title": "Final Fantasy IV",
       "date": "1991-07-19",
       "subcategory": "core-jp",
       "description": "The first game on the Super Famicom, and the first with the Active Time Battle system: enemies keep acting while the player chooses commands. It follows Cecil, a dark knight who turns against the king he serves.",
@@ -147,7 +147,7 @@
     },
     {
       "id": "ff5-japan",
-      "title": "Final Fantasy V released in Japan",
+      "title": "Final Fantasy V",
       "date": "1992-12-06",
       "subcategory": "core-jp",
       "description": "The job system returns, deeper: abilities learned in one job can be carried into another. The last game Sakaguchi directed.",
@@ -156,7 +156,7 @@
     },
     {
       "id": "ff6-japan",
-      "title": "Final Fantasy VI released in Japan",
+      "title": "Final Fantasy VI",
       "date": "1994-04-02",
       "subcategory": "core-jp",
       "description": "An ensemble cast in a world of steam and magic. Directed by Yoshinori Kitase and Hiroyuki Ito, with Sakaguchi as producer, it was the last main game made for a Nintendo console.",
@@ -165,7 +165,7 @@
     },
     {
       "id": "ff7-japan",
-      "title": "Final Fantasy VII released in Japan",
+      "title": "Final Fantasy VII",
       "date": "1997-01-31",
       "subcategory": "core-jp",
       "importance": 3,
@@ -175,7 +175,7 @@
     },
     {
       "id": "ff7-europe",
-      "title": "Final Fantasy VII released in Europe",
+      "title": "Final Fantasy VII",
       "date": "1997-11-17",
       "subcategory": "core-eu",
       "importance": 3,
@@ -185,7 +185,7 @@
     },
     {
       "id": "ff8-japan",
-      "title": "Final Fantasy VIII released in Japan",
+      "title": "Final Fantasy VIII",
       "date": "1999-02-11",
       "subcategory": "core-jp",
       "description": "Realistically proportioned characters and a love story set among the students of a military academy.",
@@ -194,7 +194,7 @@
     },
     {
       "id": "ff8-europe",
-      "title": "Final Fantasy VIII released in Europe",
+      "title": "Final Fantasy VIII",
       "date": "1999-10-27",
       "subcategory": "core-eu",
       "links": [{ "label": "Final Fantasy VIII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII" }],
@@ -202,7 +202,7 @@
     },
     {
       "id": "ff9-japan",
-      "title": "Final Fantasy IX released in Japan",
+      "title": "Final Fantasy IX",
       "date": "2000-07-07",
       "subcategory": "core-jp",
       "description": "The last game on the original PlayStation, directed by Hiroyuki Ito, returns to a medieval fantasy world full of references to the earlier games. Hironobu Sakaguchi produced it and wrote its original story.",
@@ -211,7 +211,7 @@
     },
     {
       "id": "ff9-europe",
-      "title": "Final Fantasy IX released in Europe",
+      "title": "Final Fantasy IX",
       "date": "2001-02-16",
       "subcategory": "core-eu",
       "links": [{ "label": "Final Fantasy IX on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX" }],
@@ -219,7 +219,7 @@
     },
     {
       "id": "ff10-japan",
-      "title": "Final Fantasy X released in Japan",
+      "title": "Final Fantasy X",
       "date": "2001-07-19",
       "subcategory": "core-jp",
       "importance": 3,
@@ -228,7 +228,7 @@
     },
     {
       "id": "ff4-europe",
-      "title": "Final Fantasy IV released in Europe",
+      "title": "Final Fantasy IV",
       "date": "2002",
       "subcategory": "core-eu",
       "importance": 1,
@@ -239,7 +239,7 @@
     },
     {
       "id": "ff5-europe",
-      "title": "Final Fantasy V released in Europe",
+      "title": "Final Fantasy V",
       "date": "2002",
       "subcategory": "core-eu",
       "importance": 1,
@@ -250,7 +250,7 @@
     },
     {
       "id": "ff6-europe",
-      "title": "Final Fantasy VI released in Europe",
+      "title": "Final Fantasy VI",
       "date": "2002",
       "subcategory": "core-eu",
       "importance": 1,
@@ -261,7 +261,7 @@
     },
     {
       "id": "ff11-japan",
-      "title": "Final Fantasy XI released in Japan",
+      "title": "Final Fantasy XI",
       "date": "2002-05-16",
       "subcategory": "online-jp",
       "importance": 3,
@@ -271,7 +271,7 @@
     },
     {
       "id": "ff10-europe",
-      "title": "Final Fantasy X released in Europe",
+      "title": "Final Fantasy X",
       "date": "2002-05-24",
       "subcategory": "core-eu",
       "description": "Published in Europe by Sony Computer Entertainment.",
@@ -279,7 +279,7 @@
     },
     {
       "id": "ff1-europe",
-      "title": "Final Fantasy released in Europe",
+      "title": "Final Fantasy",
       "date": "2003-03-14",
       "subcategory": "core-eu",
       "importance": 1,
@@ -290,7 +290,7 @@
     },
     {
       "id": "ff2-europe",
-      "title": "Final Fantasy II released in Europe",
+      "title": "Final Fantasy II",
       "date": "2003-03-14",
       "subcategory": "core-eu",
       "importance": 1,
@@ -301,7 +301,7 @@
     },
     {
       "id": "ff12-japan",
-      "title": "Final Fantasy XII released in Japan",
+      "title": "Final Fantasy XII",
       "date": "2006-03-16",
       "subcategory": "ivalice-jp",
       "description": "A political story set in Ivalice, with battles fought on the field and party members driven by programmable gambits. Yasumi Matsuno conceived it but left during development; Hiroyuki Ito and Hiroshi Minagawa directed it to release.",
@@ -309,14 +309,14 @@
     },
     {
       "id": "ff12-europe",
-      "title": "Final Fantasy XII released in Europe",
+      "title": "Final Fantasy XII",
       "date": "2007-02-23",
       "subcategory": "ivalice-eu",
       "links": [{ "label": "Final Fantasy XII on Wikipedia", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XII" }]
     },
     {
       "id": "ff3-europe",
-      "title": "Final Fantasy III released in Europe",
+      "title": "Final Fantasy III",
       "date": "2007-05-04",
       "subcategory": "core-eu",
       "importance": 1,
@@ -326,7 +326,7 @@
     },
     {
       "id": "ff13-japan",
-      "title": "Final Fantasy XIII released in Japan",
+      "title": "Final Fantasy XIII",
       "date": "2009-12-17",
       "subcategory": "core-jp",
       "description": "The first game on the PlayStation 3, directed by Motomu Toriyama with Kitase as producer.",
@@ -334,7 +334,7 @@
     },
     {
       "id": "ff13-europe",
-      "title": "Final Fantasy XIII released in Europe",
+      "title": "Final Fantasy XIII",
       "date": "2010-03-09",
       "subcategory": "core-eu",
       "description": "Released on PlayStation 3 and Xbox 360.",
@@ -342,7 +342,7 @@
     },
     {
       "id": "ff14-release",
-      "title": "Final Fantasy XIV released worldwide",
+      "title": "Final Fantasy XIV",
       "date": "2010-09-30",
       "subcategory": "online-ww",
       "description": "The second online game, for Windows, directed by Nobuaki Komoto. Collector's Edition owners could play from 22 September. Badly received, it was taken over by Naoki Yoshida within months and its servers were shut down on 11 November 2012.",
@@ -350,7 +350,7 @@
     },
     {
       "id": "ff14-a-realm-reborn",
-      "title": "Final Fantasy XIV: A Realm Reborn released worldwide",
+      "title": "Final Fantasy XIV: A Realm Reborn",
       "date": "2013-08-27",
       "subcategory": "online-ww",
       "description": "Final Fantasy XIV relaunched, rebuilt under Naoki Yoshida as director and producer, for Windows and PlayStation 3.",
@@ -358,7 +358,7 @@
     },
     {
       "id": "ff15-release",
-      "title": "Final Fantasy XV released worldwide",
+      "title": "Final Fantasy XV",
       "date": "2016-11-29",
       "subcategory": "bd2-ww",
       "description": "Noctis's road trip across an open world. The project began in 2006 as Final Fantasy Versus XIII under Tetsuya Nomura; Hajime Tabata replaced him as director when it became a main-series game. Released on PlayStation 4 and Xbox One.",
@@ -366,7 +366,7 @@
     },
     {
       "id": "ff7-remake-release",
-      "title": "Final Fantasy VII Remake released worldwide",
+      "title": "Final Fantasy VII Remake",
       "date": "2020-04-10",
       "subcategory": "core-ww",
       "importance": 3,
@@ -376,7 +376,7 @@
     },
     {
       "id": "ff16-release",
-      "title": "Final Fantasy XVI released worldwide",
+      "title": "Final Fantasy XVI",
       "date": "2023-06-22",
       "subcategory": "online-ww",
       "description": "A darker story built around real-time action combat, for PlayStation 5. Directed by Hiroshi Takai, with Naoki Yoshida as producer.",
@@ -384,7 +384,7 @@
     },
     {
       "id": "ff7-rebirth-release",
-      "title": "Final Fantasy VII Rebirth released worldwide",
+      "title": "Final Fantasy VII Rebirth",
       "date": "2024-02-29",
       "subcategory": "core-ww",
       "importance": 2,
