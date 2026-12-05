@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/timeline.schema.json",
+  "title": "Title of the timeline",
+  "subtitle": "One short line saying what it covers",
+  "description": "First paragraph: what the subject is.\n\nSecond paragraph: what this timeline follows, and from when to when.",
+  "tags": ["topic", "another topic"],
+  "accent": "#2d4a7a",
+  "locale": "en-GB",
+  "categories": [
+    { "id": "first-kind", "label": "First kind", "color": "#a3402d", "description": "What belongs here." },
+    { "id": "second-kind", "label": "Second kind", "color": "#35608a", "description": "What belongs here." }
+  ],
+  "periods": [
+    { "id": "opening", "title": "The opening phase", "start": "1900", "end": "1909", "description": "One sentence on this phase." },
+    { "id": "closing", "title": "The closing phase", "start": "1910", "end": "1919", "description": "One sentence on this phase." }
+  ],
+  "events": [
+    {
+      "id": "a-moment",
+      "title": "Something happened",
+      "date": "1903-06-14",
+      "category": "first-kind",
+      "importance": 3,
+      "description": "Why it matters, in a sentence or two.",
+      "place": { "name": "Somewhere", "lat": 45.0, "lng": 9.0 },
+      "links": [{ "label": "Source on Wikipedia", "url": "https://en.wikipedia.org/wiki/Example" }]
+    },
+    {
+      "id": "a-span",
+      "title": "Something that lasted",
+      "start": "1912-03",
+      "end": "1914",
+      "category": "second-kind",
+      "description": "What happened over that time."
+    }
+  ],
+  "yearly": [
+    { "id": "an-anniversary", "title": "An anniversary", "date": "--06-14", "since": "1903", "description": "What it remembers." }
+  ]
+}

@@ -1,4 +1,5 @@
 // Semantic checks that JSON Schema can't express. They run on a schema-valid timeline.
+import { contrast, spineInk } from '../lib/color.ts'
 import { formatPath, type Issue } from './issues.ts'
 import { monthDayProblem, pointProblem } from './time.ts'
 import { eventSpan, periodSpan } from './timeline.ts'
@@ -84,6 +85,14 @@ export function checkTimeline(timeline: Timeline): CheckResult {
   })
 
   if (timeline.cover && !timeline.cover.alt) warn(['cover', 'alt'], 'empty alt: describe the image unless it is purely decorative')
+
+  // The spine's lettering (gilt or ink, whichever reads better) must stay legible on the accent cloth.
+  if (timeline.accent) {
+    const ratio = contrast(timeline.accent, spineInk(timeline.accent))
+    if (ratio < 4.5) {
+      warn(['accent'], `"${timeline.accent}" leaves the spine lettering at ${ratio.toFixed(1)}:1 (needs 4.5:1): use a darker or a lighter tone`)
+    }
+  }
 
   return { errors, warnings }
 }

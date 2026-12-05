@@ -12,6 +12,10 @@ and drawn to scale (the axis view). Live at <https://eomm.github.io/timeline/>.
 3. Run `npm run check:timelines` (or `npm run dev` and look at the page), then open a pull request.
    Merging to `main` deploys the site.
 
+With Claude Code, the `create-timeline` skill (`.claude/skills/create-timeline/`) walks through the whole process:
+ask for something like "create a timeline of the Apollo program" and it researches the facts, writes the file from
+a template, validates it and lists anything it could not verify.
+
 ## Development
 
 Requirements: Node.js >= 22.18 (see `.nvmrc`); scripts in `scripts/` run with Node's built-in TypeScript support.

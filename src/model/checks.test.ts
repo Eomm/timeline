@@ -68,4 +68,10 @@ describe('checkTimeline', () => {
       'events[0]: "Late" is outside every period',
     ])
   })
+  it('warns about an accent that leaves the spine lettering unreadable', () => {
+    assert.deepEqual(messages({ ...base, accent: '#3d6b4f' }), [])
+    assert.deepEqual(messages({ ...base, accent: '#c4372b' }), [
+      'accent: "#c4372b" leaves the spine lettering at 4.4:1 (needs 4.5:1): use a darker or a lighter tone',
+    ])
+  })
 })

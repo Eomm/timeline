@@ -92,4 +92,5 @@ debut (e.g. the year a character first appeared). `--02-29` is allowed.
 
 Errors fail `npm run check:timelines` and the build: schema violations, duplicate ids, unknown categories or
 periods, impossible dates, spans that end before they start, a file name that isn't a valid slug.
-Warnings are printed only: an event outside every period, an image with an empty `alt`.
+Warnings are printed only: an event outside every period, an image with an empty `alt`, an `accent` too light
+(or too mid-grey) for the spine's lettering to reach 4.5:1.
