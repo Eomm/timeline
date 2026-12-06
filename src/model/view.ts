@@ -82,6 +82,26 @@ export function timelineView(timeline: Timeline): TimelineView {
   return { timeline, locale: timeline.locale ?? 'en', categories, subcategories, defaultHidden, periods, periodRows, events, yearly: timeline.yearly ?? [], domain }
 }
 
+/** A category explained to the reader, with the subcategories they see of it. */
+export interface CategoryNote {
+  category: CategoryView
+  /** Its subcategories that are lanes and filters, in order. */
+  subcategories: SubcategoryView[]
+}
+
+/**
+ * What the categories mean, for the "About the categories" panel. Readers only see subcategories, so a category
+ * is listed when one of its subcategories is in `lanes` (those with events) and it or one of them has a description.
+ */
+export function categoryNotes(view: TimelineView, lanes: ReadonlySet<string>): CategoryNote[] {
+  return view.categories
+    .map((category) => ({
+      category,
+      subcategories: view.subcategories.filter((s) => s.category.id === category.id && lanes.has(s.id)),
+    }))
+    .filter(({ category, subcategories }) => subcategories.length && (category.description || subcategories.some((s) => s.description)))
+}
+
 export interface Filters {
   /** Free text, matched against title, description, tags, place, date label and categories. */
   query: string

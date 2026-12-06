@@ -95,7 +95,7 @@ export interface Category {
    */
   color?: Color
   /**
-   * What belongs to this category.
+   * What belongs to this category, for readers: shown in the "About the categories" panel under the filters.
    */
   description?: Text
   /**
@@ -117,7 +117,7 @@ export interface Subcategory {
    */
   color?: Color
   /**
-   * What belongs to this subcategory.
+   * What sets this subcategory apart, shown under its category's description in the "About the categories" panel.
    */
   description?: Text
   /**
@@ -147,7 +147,7 @@ export interface Period {
    */
   color?: Color
   /**
-   * Shown under the period's header.
+   * What happens in this period: shown under its header in the story view, and below the chart when the reader chooses its band in the axis view.
    */
   description?: Text
 }

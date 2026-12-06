@@ -49,6 +49,8 @@ Wikipedia, publisher pages), and put the best source in the event's `links`.
   - Each event gets at most one `subcategory`. Use `categories` for other groups it belongs to.
   - Aim for 2 to 8 lanes. Give each subcategory a distinct, mid-to-dark colour (it defaults to its category's).
     Colours appear as small swatches next to their label, never as large fields.
+  - Give every category a one-sentence `description` of what belongs to it: readers find it under "About the
+    categories". Add a subcategory `description` only when it says something its category's doesn't.
 - **Periods (3 to 7)**: named phases that together cover the whole timeline without gaps (eras, campaigns,
   console generations, seasons). Every event should fall inside one, otherwise the check warns. A period's
   `end` is included: `"1916"` to `"1916"` is the whole year.
@@ -56,6 +58,8 @@ Wikipedia, publisher pages), and put the best source in the event's `links`.
     years and its commanders). They are stacked in rows in the order of the array: list the main sequence first,
     then the second one. Keep each row free of gaps, or a later period slips into the hole. Use a second row
     only when it adds meaning: one row is easier to read.
+  - Give each period a `description` of one or two sentences on what changes in it: it opens the period's
+    section in the story, and is shown when the reader picks the band on the axis.
 - **Events (about 8 to 40)**: one per moment that matters.
   - `importance: 3` is for the few turning points (about 1 in 6 events). They render as big headlines.
   - `importance: 1` is for minor beats. The default is 2.

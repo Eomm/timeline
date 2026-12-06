@@ -109,6 +109,9 @@ the axis view are their **subcategories**.
   others. Events without a subcategory go in an "Other" lane.
 - When a subcategory's label differs from its category's, the site shows both ("Core team · JP releases"). For a
   category that needs only one lane, give it one subcategory with the same id and label.
+- Descriptions are for readers: "About the categories", under the filters, lists each category that has events,
+  with its `description` and then the `description` of each of its subcategories that has one. Describe the
+  category once; give a subcategory a description only when it adds something (what "EU releases" covers).
 
 In the URL, `?hide=a,b` lists the hidden subcategories. Without `hide` the file's defaults apply, and `?hide=`
 shows them all.
@@ -134,6 +137,8 @@ for example a game series' console generations and its publishers:
   period's row.
 - In the story, a new section starts whenever one of an event's periods changes, opened by the periods that
   begin there. Periods of the second row and below get a lighter opener.
+- A period's `description` is shown in its opener, and on the axis below the chart when the reader chooses its
+  band (or its button on the spine). One or two sentences on what changes in that period.
 
 ## Yearly
 

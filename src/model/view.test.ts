@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import type { Timeline } from './timeline.gen.ts'
-import { matches, readFilters, timelineView, writeFilters } from './view.ts'
+import { categoryNotes, matches, readFilters, timelineView, writeFilters } from './view.ts'
 
 const timeline: Timeline = {
   title: 'Test',
@@ -10,8 +10,9 @@ const timeline: Timeline = {
       id: 'core',
       label: 'Core team',
       color: '#a3402d',
+      description: 'The team that built the series.',
       subcategories: [
-        { id: 'core-jp', label: 'JP releases' },
+        { id: 'core-jp', label: 'JP releases', description: 'First releases, in Japan.' },
         { id: 'core-eu', label: 'EU releases', color: '#6e2a1e', hidden: true },
       ],
     },
@@ -53,6 +54,20 @@ describe('timelineView', () => {
     assert.equal(matches(event('d'), { query: '', hidden: ['none'] }), false)
     assert.equal(matches(event('b'), { query: 'remakes', hidden: [] }), true)
     assert.equal(matches(event('a'), { query: 'remakes', hidden: [] }), false)
+  })
+  it('explains the categories readers see, when there is something to say', () => {
+    const notes = categoryNotes(view, new Set(['core-jp', 'core-eu', 'battle', 'none']))
+    // remake has no subcategory, battle no description
+    assert.deepEqual(
+      notes.map((n) => [n.category.id, n.subcategories.map((s) => s.id)]),
+      [['core', ['core-jp', 'core-eu']]],
+    )
+    // only the subcategories with events
+    assert.deepEqual(categoryNotes(view, new Set(['core-eu']))[0].subcategories.map((s) => s.id), ['core-eu'])
+    assert.deepEqual(categoryNotes(view, new Set()), [])
+    // a subcategory's own description is enough
+    const own = timelineView({ ...timeline, categories: [{ id: 'x', label: 'X', subcategories: [{ id: 'y', label: 'Y', description: 'Y.' }] }] })
+    assert.deepEqual(categoryNotes(own, new Set(['y'])).map((n) => n.category.id), ['x'])
   })
 })
 

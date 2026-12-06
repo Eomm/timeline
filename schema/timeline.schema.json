@@ -155,7 +155,10 @@
           "$ref": "#/$defs/color",
           "description": "Colour of the yearly events in this category, and of its subcategories that don't set one."
         },
-        "description": { "$ref": "#/$defs/text", "description": "What belongs to this category." },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What belongs to this category, for readers: shown in the \"About the categories\" panel under the filters."
+        },
         "subcategories": {
           "type": "array",
           "description": "The visible parts of the category: each one is a filter in the story view and a lane in the axis view.",
@@ -172,7 +175,10 @@
         "id": { "$ref": "#/$defs/id", "description": "Unique among all subcategories; referenced by an event's `subcategory`." },
         "label": { "type": "string", "minLength": 1, "description": "Name shown in filters and lanes." },
         "color": { "$ref": "#/$defs/color", "description": "Colour of the subcategory's markers (default: the category's)." },
-        "description": { "$ref": "#/$defs/text", "description": "What belongs to this subcategory." },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What sets this subcategory apart, shown under its category's description in the \"About the categories\" panel."
+        },
         "hidden": { "type": "boolean", "description": "Hide its events until the reader turns it on (default false)." }
       }
     },
@@ -187,7 +193,10 @@
         "start": { "$ref": "#/$defs/timePoint", "description": "When the period starts." },
         "end": { "$ref": "#/$defs/timePoint", "description": "When the period ends (included)." },
         "color": { "$ref": "#/$defs/color", "description": "Colour of the period's band." },
-        "description": { "$ref": "#/$defs/text", "description": "Shown under the period's header." }
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What happens in this period: shown under its header in the story view, and below the chart when the reader chooses its band in the axis view."
+        }
       }
     },
     "event": {

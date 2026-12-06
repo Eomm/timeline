@@ -1,10 +1,12 @@
 import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react'
 import EventEntry from '../components/EventEntry.tsx'
+import PeriodHeader from '../components/PeriodHeader.tsx'
 import { spineInk } from '../lib/color.ts'
 import { useTimeline } from '../lib/timeline-context.ts'
 import { ticks } from '../model/ticks.ts'
-import { eventDate, laneOf, type EventView } from '../model/view.ts'
+import { formatRange } from '../model/time.ts'
+import { eventDate, laneOf, type EventView, type PeriodView } from '../model/view.ts'
 
 type Window = [number, number]
 
@@ -67,7 +69,7 @@ function placeLane(events: EventView[], scale: (v: number) => number, width: num
   return { items, rows: Math.max(rowEnds.length, 1) }
 }
 
-/** The timeline drawn to scale: lanes per subcategory, period bands, zoom and pan. */
+/** The timeline drawn to scale: lanes per subcategory, period bands, zoom and pan. An event or a period chosen on the chart is told below it. */
 export default function AxisView() {
   const { view, shown, selectedId, select, eventHref, setWindow, railRef } = useTimeline()
   const plot = useRef<HTMLDivElement>(null)
@@ -122,7 +124,29 @@ export default function AxisView() {
     [clamp],
   )
 
-  // The spine shows the window and moves it.
+  const fit = useCallback(
+    (period: PeriodView) => {
+      const pad = (period.span.to - period.span.from) * 0.08
+      setWin(clamp([period.span.from - pad, period.span.to + pad]))
+    },
+    [clamp],
+  )
+
+  // The detail below the chart tells the chosen period, else the selected event (in the URL): one at a time.
+  const [periodId, setPeriodId] = useState<string>()
+  const choosePeriod = useCallback(
+    (id: string | undefined) => {
+      setPeriodId(id)
+      if (id) select(undefined)
+    },
+    [select],
+  )
+  const chooseEvent = (id: string | undefined) => {
+    setPeriodId(undefined)
+    select(id)
+  }
+
+  // The spine shows the window and moves it; its period buttons fit the period and tell it.
   useEffect(() => setWindow(win), [win, setWindow])
   useEffect(() => () => setWindow(undefined), [setWindow])
   useLayoutEffect(() => {
@@ -131,14 +155,14 @@ export default function AxisView() {
       period: (id) => {
         const period = view.periods.find((p) => p.id === id)
         if (!period) return
-        const pad = (period.span.to - period.span.from) * 0.08
-        setWin(clamp([period.span.from - pad, period.span.to + pad]))
+        fit(period)
+        choosePeriod(id)
       },
     }
     return () => {
       railRef.current = null
     }
-  }, [railRef, clamp, view.periods])
+  }, [railRef, clamp, fit, choosePeriod, view.periods])
 
   // Labels are measured with the web font: measure again once it has loaded.
   const [, setFontsReady] = useState(false)
@@ -223,6 +247,7 @@ export default function AxisView() {
     .filter((lane) => lane.events.length)
     .map((lane) => ({ ...lane, ...placeLane(lane.events, scale, width) }))
   const selected = shown.find((e) => e.id === selectedId)
+  const chosenPeriod = view.periods.find((p) => p.id === periodId)
   const showAll = a <= full[0] + 1e-9 && b >= full[1] - 1e-9
 
   return (
@@ -292,7 +317,10 @@ export default function AxisView() {
                   data-alternate={period.alternate || undefined}
                   style={{ left: x0, width: x1 - x0, '--row': period.row, ...(period.color ? { '--band': period.color, '--band-ink': spineInk(period.color) } : {}) } as CSSProperties}
                 >
-                  <span>{period.title}</span>
+                  <button type="button" aria-pressed={period.id === periodId} onClick={() => choosePeriod(period.id === periodId ? undefined : period.id)}>
+                    <span className="axis-period-title">{period.title}</span>
+                    <span className="visually-hidden">, {formatRange(period.span.start, period.span.end, view.locale)}</span>
+                  </button>
                 </li>
               )
             })}
@@ -314,7 +342,7 @@ export default function AxisView() {
                   data-range={event.span.isRange || barWidth > MARKER || undefined}
                   aria-pressed={event.id === selectedId}
                   style={{ left: x, top: LANE_HEAD + row * ROW, width: itemWidth, '--bar': `${barWidth}px`, '--label': `${labelOffset}px` } as CSSProperties}
-                  onClick={() => select(event.id === selectedId ? undefined : event.id)}
+                  onClick={() => chooseEvent(event.id === selectedId ? undefined : event.id)}
                 >
                   <span className="axis-mark" aria-hidden="true" />
                   <span className="axis-label">
@@ -328,11 +356,21 @@ export default function AxisView() {
         </div>
       </div>
 
-      <section className="axis-detail" aria-live="polite" aria-label="Selected event">
-        {selected ? (
+      <section className="axis-detail" aria-live="polite" aria-label="Selected event or period">
+        {chosenPeriod ? (
+          <div className="axis-detail-period">
+            <PeriodHeader period={chosenPeriod} locale={view.locale} />
+            <button type="button" className="quiet-button" onClick={() => fit(chosenPeriod)}>
+              <Maximize2 aria-hidden="true" size={16} />
+              Fit the period on screen
+            </button>
+          </div>
+        ) : selected ? (
           <EventEntry event={selected} locale={view.locale} href={eventHref(selected.id)} selected headingLevel={2} />
         ) : (
-          <p className="axis-detail-empty">{shown.length ? 'Choose an event on the chart to read its story here.' : 'No events match these filters.'}</p>
+          <p className="axis-detail-empty">
+            {shown.length ? 'Choose an event or a period on the chart to read its story here.' : 'No events match these filters.'}
+          </p>
         )}
       </section>
     </div>

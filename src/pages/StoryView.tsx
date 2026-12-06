@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import EventEntry from '../components/EventEntry.tsx'
-import Paragraphs from '../components/Paragraphs.tsx'
+import PeriodHeader from '../components/PeriodHeader.tsx'
 import YearlyCalendar from '../components/YearlyCalendar.tsx'
 import { useTimeline } from '../lib/timeline-context.ts'
-import { formatRange } from '../model/time.ts'
 import type { EventView, PeriodView } from '../model/view.ts'
 
 interface Section {
@@ -124,13 +123,7 @@ export default function StoryView() {
         groups.map(({ key, openers, events }) => (
           <section key={key} className="story-section" aria-labelledby={openers.map((p) => `period-${p.id}`).join(' ') || undefined}>
             {openers.map((period) => (
-              <header key={period.id} className="opener" data-secondary={period.row > 0 || undefined}>
-                <h2 id={`period-${period.id}`} className="opener-title" tabIndex={-1}>
-                  {period.title}
-                </h2>
-                <p className="opener-range">{formatRange(period.span.start, period.span.end, view.locale)}</p>
-                <Paragraphs className="opener-text" text={period.description} />
-              </header>
+              <PeriodHeader key={period.id} period={period} locale={view.locale} secondary={period.row > 0} />
             ))}
             <ol className="track-list">
               {events.map((event) => (
